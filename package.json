@@ -16,7 +16,11 @@
     "test:layout": "node tests/layout.js",
     "test:review": "node tests/review-timing.js",
     "test:upgrade": "node tests/upgrade.js",
-    "test:art": "node tests/art.js"
+    "test:art": "node tests/art.js",
+    "test:prank": "node tests/prank.js",
+    "test:prank-layout": "node tests/prank-layout.js",
+    "test:prank-battle": "node tests/prank-battle.js",
+    "test:mobile-offline": "node tests/mobile-offline.js"
   },
   "dependencies": {
     "ws": "^8.18.3"

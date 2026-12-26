@@ -5,7 +5,7 @@ import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { createServer } from '../server.js'
 
-const dir = 'docs/tasks/GAME-001/ART-01/evidence'
+const dir = 'docs/tasks/GAME-001/PRANK-01/evidence'
 const channel = process.env.CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium')
 const browser = await chromium.launch({ channel })
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })

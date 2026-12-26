@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 import { createServer } from '../server.js'
 
-const folder = 'docs/tasks/GAME-001/ART-01/evidence/'
+const folder = 'docs/tasks/GAME-001/PRANK-01/evidence/'
 await mkdir(folder,{recursive:true})
 async function check(engine) {
   const server = createServer()

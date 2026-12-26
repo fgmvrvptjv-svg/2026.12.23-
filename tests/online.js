@@ -7,7 +7,7 @@ import { chromium } from 'playwright'
 import WebSocket from 'ws'
 import { createServer } from '../server.js'
 
-const dir = 'docs/tasks/GAME-001/ART-01/evidence'
+const dir = 'docs/tasks/GAME-001/PRANK-01/evidence'
 const channel = process.env.CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium')
 const server = createServer()
 const browsers = [], sockets = [], errors = []

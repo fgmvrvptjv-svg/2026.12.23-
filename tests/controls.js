@@ -9,7 +9,7 @@ import { createServer } from '../server.js'
 
 const channel = process.env.CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium')
 const browser = await chromium.launch({ channel })
-const dir = 'docs/tasks/GAME-001/ART-01/evidence/'
+const dir = 'docs/tasks/GAME-001/PRANK-01/evidence/'
 const server = createServer()
 const errors = []
 const narrow = {width:568,height:320}, wide = {width:932,height:430}

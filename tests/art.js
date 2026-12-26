@@ -7,7 +7,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { strict as assert } from 'node:assert'
 const base = '035cdcda50e116d03e475fb30fce007d37117fb9'
 const ref = '3f3150350b9cb88dc7b07e35ff8e9704243654f0'
-const dir = 'docs/tasks/GAME-001/ART-01/evidence/'
+const dir = '.tmp/prank/art/'
 const data = buffer => 'data:image/png;base64,' + buffer.toString('base64')
 const gitImage = path=>data(execFileSync('git',['show',path],{maxBuffer:5000000}))
 const source = gitImage(ref+':docs/tasks/GAME-001/ART-01/hero-reference.png')

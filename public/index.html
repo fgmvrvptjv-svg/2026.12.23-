@@ -30,7 +30,43 @@
   <path d="M19 31V42M14 36H25M38 37H38.2M45 32H45.2" stroke-width="5"/>
  </symbol>
  <symbol id="jump" viewBox="0 0 32 32"><path d="M5 16 16 5 27 16M16 6V27" stroke-width="5"/></symbol>
- <symbol id="fire" viewBox="0 0 32 32"><path d="M7 27C1 27 1 18 7 18Q4 13 11 11Q17 9 14 4Q23 4 22 12Q28 12 25 18C32 18 32 27 25 27Z" fill="#fff5c8"/><path d="M8 18H20"/></symbol>
+ <symbol id="fire" viewBox="0 0 64 64">
+  <path d="M14 57C-1 57 0 40 10 37Q5 26 19 22C16 13 35 17 29 3Q47 5 46 21Q57 24 54 35C70 49 56 60 44 57Z" fill="#a4521f" stroke="#341607" stroke-width="3.4"/>
+  <path d="M8 50Q35 55 54 41Q62 54 44 55H16Z" fill="#693310" stroke="none"/>
+  <path d="M11 37L17 37M19 22Q25 24 33 20M46 21L42 21M49 35L54 35" stroke="#57270c"/>
+  <path d="M22 17L27 15M13 30L17 28M10 44L13 42" stroke="#ffcb76" stroke-width="3.4"/>
+  <g fill="white" stroke="#3d1c13" stroke-width="1.7"><ellipse cx="22" cy="34" rx="7.1" ry="8.6"/><ellipse cx="42" cy="34" rx="7.1" ry="8.6"/><path d="M21 46Q32 48 43 45C41 56 26 57 21 46Z"/></g>
+  <g fill="#1f1323" stroke="none"><ellipse cx="24" cy="35" rx="3.1" ry="4.4"/><ellipse cx="44" cy="35" rx="3.1" ry="4.4"/></g>
+ </symbol>
+ <symbol id="rapid" viewBox="0 0 64 64">
+  <path d="M5 20h31v20H5z" fill="#778ba8"/><path d="M5 20h31v7H5" fill="white" stroke="none"/>
+  <path d="M20 21v18M26 21v18"/><rect x="33" y="16" width="9" height="28" rx="3" fill="#fff"/>
+  <path d="M48 17l8-6M48 43l9 5M2 52h15" stroke-width="4"/>
+  <path d="M49 24q13-6 13 6t-13 6q-6-5 0-12Z" fill="#94421a"/>
+ </symbol>
+ <symbol id="rocket" viewBox="0 0 64 64">
+  <g transform="rotate(31 32 32)"><path d="M20 28Q2 40 11 53L23 45H42Q59 39 44 28Z" fill="#ffc523"/>
+  <path d="M32 2Q52 17 41 46H23Q12 17 32 2Z" fill="#fb5052"/>
+  <circle cx="32" cy="24" r="7" fill="#ecffff"/><path d="M26 49q-2 6 6 13q7-7 6-13Z" fill="#9e4b21"/></g>
+ </symbol>
+ <symbol id="shot5" viewBox="0 0 64 64">
+  <path d="M1 21H23M6 32H26M1 42H17" stroke-width="4.5"/><use href="#fire" x="13" y="5" width="52" height="52"/>
+ </symbol>
+ <symbol id="skid" viewBox="0 0 64 64">
+  <path d="M7 55Q13 47 54 50Q67 57 44 58L11 59Z" fill="#aa551f"/>
+  <g transform="rotate(-32 32 25)"><path d="M27 3H50L45 38H7Q1 21 24 23Z" fill="#f94a39"/><path d="M8 38H45V45H7Z" fill="white"/><path d="M22 23L29 28M28 15L36 20" stroke="#fff"/></g><path d="M6 10L14 15M14 3L19 11M3 21H10"/>
+ </symbol>
+ <symbol id="fall" viewBox="0 0 64 64">
+  <path d="M12 5V19M25 3V11M52 9V25M60 20V32" stroke-width="4"/><use href="#fire" x="6" y="9" width="52" height="52"/>
+ </symbol>
+ <symbol id="sucker" viewBox="0 0 64 64">
+  <g transform="rotate(29 32 32)"><rect x="27" y="3" width="10" height="40" rx="4" fill="#ffbd54"/><path d="M11 52Q12 35 24 35V30H40V35Q52 35 53 52Z" fill="#fb393c"/><path d="M18 44L21 41" stroke="#ffe1c3"/><rect x="8" y="49" width="48" height="8" rx="4" fill="#ef2a52"/></g>
+ </symbol>
+ <symbol id="ball" viewBox="0 0 64 64">
+  <path d="M32 47Q45 55 29 62M32 45L25 54H39Z" fill="#58b752"/>
+  <ellipse cx="32" cy="25" rx="21" ry="23" fill="#b4f33d"/><path d="M17 18L22 12" stroke="#fff" stroke-width="6"/>
+  <path d="M26 23V27M38 23V27M27 34Q31 39 38 33"/>
+ </symbol>
  <symbol id="skill" viewBox="0 0 32 32"><path fill="white" d="M6 7H25Q31 7 31 13Q31 19 25 19H18L13 26H4L7 19H2Z"/><path d="M22 8V18M14 7V13M2 4H12"/></symbol>
  <symbol id="dash" viewBox="0 0 32 32"><path d="M5 6 14 16 5 26M17 6 26 16 17 26" stroke-width="5"/></symbol>
 </svg>
@@ -47,8 +83,8 @@
   <img class="hero" src="/hero.svg" alt="红衣长身超人侧身举着发射管">
   <div class="menu">
    <h1 aria-label="大便超人"><span data-text="大便">大便</span><span data-text="超人">超人</span></h1>
-   <p class="intro">扔便球、放屁冲刺，争当屋顶乱斗王！</p>
-   <button id="prank" class="mode gold"><svg><use href="#doll"/></svg>单机恶搞<small>逗布偶</small><svg><use href="#arrow"/></svg></button>
+   <p class="intro">喷粑粑、放屁冲刺，争当屋顶乱斗王！</p>
+   <button id="prank" class="mode gold"><svg><use href="#doll"/></svg>单机恶搞<small>8 招</small><svg><use href="#arrow"/></svg></button>
    <button id="solo" class="mode coral"><svg><use href="#glove"/></svg>单机乱斗<small>1–7 名电脑</small><svg><use href="#arrow"/></svg></button>
    <button id="online" class="mode mint"><svg><use href="#friends"/></svg>好友联机<small>2–8 人</small><svg><use href="#arrow"/></svg></button>
    <p id="wechat" hidden>微信里如遇声音、触控或缓存受限，点右上角「…」，选择在浏览器中打开。</p>
@@ -78,9 +114,25 @@
   <button id="start" class="gold">开始乱斗</button>
  </section>
  <section id="joke" class="panel" hidden>
-  <form id="dollForm"><input id="nickname" maxlength="10" aria-label="布偶昵称" placeholder="给布偶起个昵称"><button class="mint">起名</button></form>
+  <div class="doll-tools">
+   <form id="dollForm">
+    <input id="nickname" maxlength="10" aria-label="布偶昵称" placeholder="给布偶起名" autocomplete="off" enterkeyhint="done">
+    <button type="submit" class="mint">起名</button>
+   </form>
+   <button type="button" id="rinse">冲洗</button>
+   <button type="button" id="reset">重置</button>
+  </div>
   <canvas width="1080" height="500" id="show" aria-label="超人与布偶"></canvas>
-  <div class="actions"><button id="trick1" class="gold">飞天马桶塞</button><button id="trick2" class="coral">屁屁气球</button><button id="reset">重置</button></div>
+  <div class="actions" role="group" aria-label="八种恶搞招式">
+   <button type="button" id="trick3" data-act="mask" aria-pressed="false" class="gold"><svg aria-hidden="true"><use href="#fire"/></svg>爆浆糊脸</button>
+   <button type="button" id="trick4" data-act="spray" aria-pressed="false"><svg aria-hidden="true"><use href="#shot5"/></svg>屁屁五连喷</button>
+   <button type="button" id="trick7" data-act="rapid" aria-pressed="false"><svg aria-hidden="true"><use href="#rapid"/></svg>粑粑机枪</button>
+   <button type="button" id="trick8" data-act="jetkick" aria-pressed="false"><svg aria-hidden="true"><use href="#rocket"/></svg>喷射飞踢</button>
+   <button type="button" id="trick5" data-act="skid" aria-pressed="false"><svg aria-hidden="true"><use href="#skid"/></svg>踩屎起飞</button>
+   <button type="button" id="trick6" data-act="meteor" aria-pressed="false"><svg aria-hidden="true"><use href="#fall"/></svg>巨屎压顶</button>
+   <button type="button" id="trick1" data-act="plunger" aria-pressed="false"><svg aria-hidden="true"><use href="#sucker"/></svg>飞天马桶塞</button>
+   <button type="button" id="trick2" data-act="balloon" aria-pressed="false"><svg aria-hidden="true"><use href="#ball"/></svg>屁屁气球</button>
+  </div>
  </section>
  <section id="playing" hidden>
   <canvas width="1200" height="600" id="arena" aria-label="屋顶乱斗"></canvas>
@@ -97,9 +149,9 @@
  </section>
  <section id="guide" class="panel" hidden>
   <h2>玩法说明</h2>
-  <p>单机恶搞 · 给布偶起名，点两种招式逗它玩。昵称只保存在本机。</p>
+  <p>单机恶搞 · 八招随时切换，再点同一招就能重放。「冲洗」洗掉布偶和地面的污渍，「重置」还会清空昵称。昵称只保存在本机。</p>
   <p id="guideRules"></p>
-  <p>电脑 · A / D 移动，空格跳，S 下跳。按住 J 扔便球，K 五连发，L 放屁冲刺。</p>
+  <p>电脑 · A / D 移动，空格跳，S 下跳。按住 J 喷粑粑，K 五连发，L 放屁冲刺。</p>
   <p>手机 · 横屏，左手摇杆移动或下拉穿过平台，右手跳跃、投掷、连发和冲刺。</p>
   <p>站定投掷会瞄准附近对手，跑起来只瞄前方。冲刺能躲便球。</p>
   <p>好友联机 · 同一服务下，分享六位房间号，2 人起由房主开局。</p>

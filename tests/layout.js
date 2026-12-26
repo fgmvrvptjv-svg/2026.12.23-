@@ -5,7 +5,7 @@ import { mkdir } from 'node:fs/promises'
 import { chromium, webkit } from 'playwright'
 import { createServer } from '../server.js'
 
-const dir = 'docs/tasks/GAME-001/ART-01/evidence/'
+const dir = 'docs/tasks/GAME-001/PRANK-01/evidence/'
 const narrow = {width:568, height:320}
 const portrait = {width:320, height:568}
 const short = {width:568, height:180}

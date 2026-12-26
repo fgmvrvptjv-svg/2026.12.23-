@@ -5,7 +5,7 @@ import { mkdir } from 'node:fs/promises'
 import { chromium, webkit } from 'playwright'
 import { createServer } from '../server.js'
 
-const folder = 'docs/tasks/GAME-001/ART-01/evidence/'
+const folder = 'docs/tasks/GAME-001/PRANK-01/evidence/'
 const server = createServer({ seconds:6 })
 const browsers = [], errors = []
 async function player(engine, width, height, url) {

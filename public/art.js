@@ -1,5 +1,6 @@
 import {CFG, PLATFORMS} from './game.js';
 import {hero} from './hero.js';
+import {pile, goo, blast, dot} from './ooze.js';
 
 const ink = '#192040';
 export const colors = ['#ff3f42','#146fff','#ff9b14','#aa4cf6','#04ba79','#ff47b0','#02b9e3','#a1c426'];
@@ -22,9 +23,91 @@ function box(c, x, y, w, h, r, fill, line = 0) {
   if (line) { c.strokeStyle = ink; c.lineWidth = line; c.stroke(); }
 }
 
+// 只读取游戏快照，拖尾、命中飞溅和短暂污渍均不参与碰撞。
+const stains = [], shotsSeen = new Map();
+function trackMess(state) {
+  const {frame, players, shots, events} = state;
+  if (!frame) {
+    stains.length = 0;
+    shotsSeen.clear();
+  }
+  const hits = events.filter(e=>e.type==='hit');
+  for (const e of hits) stains.push({x:e.x,y:e.y-31,start:frame,id:e.id});
+  const live = new Set();
+  for (const s of shots) {
+    live.add(s.id);
+    if (!shotsSeen.has(s.id)) {
+      const p = players.find(p=>p.id===s.owner);
+      // 联机快照可能在出手数帧后才到。按出手动作已过的帧数衔接管口。
+      const age = p?.throwing ? Math.round((.18-p.throwing)*CFG.hz) : 3;
+      shotsSeen.set(s.id,{
+        start:frame-age, dx:p?p.dir*(p.grounded?21:10):0, dy:p?.grounded?-13:-3
+      });
+    }
+    Object.assign(shotsSeen.get(s.id), {x:s.x,y:s.y,vx:s.vx,vy:s.vy,frame});
+  }
+  for (const [id,q] of shotsSeen) {
+    if (live.has(id)) continue;
+    shotsSeen.delete(id);
+    // 单机每步取样，联机通常每三步取一次。只在两次取样间找落地点。
+    let prevY = q.y;
+    for (let i=1; i<=Math.min(frame-q.frame,15); i++) {
+      const t=i/CFG.hz, x=q.x+q.vx*t, y=q.y+q.vy*t+CFG.shotGravity*t*t/2;
+      const floor=PLATFORMS.find(p=>x>=p.x && x<=p.x+p.w && prevY<=p.y && y>=p.y);
+      if (floor) {
+        if (!hits.some(e=>Math.abs(e.x-x)<32 && Math.abs(e.y-28-y)<36))
+          stains.push({x,y:floor.y,start:frame,floor:true});
+        break;
+      }
+      prevY=y;
+    }
+  }
+  while (stains.length>27 || (stains.length && frame-stains[0].start>CFG.hz*.92)) stains.shift();
+}
+
+function paintMess(c,frame,players) {
+  for (const g of stains) {
+    const t=(frame-g.start)/CFG.hz;
+    if (t<0 || t>.92) continue;
+    c.save();
+    c.globalAlpha=Math.min(1,(.92-t)*4);
+    if (g.floor) {
+      goo(c,g.x,g.y,36,t,.23);
+    } else {
+      const p=players.find(p=>p.id===g.id);
+      if (p && !p.respawn && t<.56) {
+        c.globalAlpha*=Math.min(.94,(.56-t)*5);
+        goo(c,p.x,p.y-31,25,t,.89);
+      }
+    }
+    c.restore();
+    if (t<.46) blast(c,g.x,g.y,t*2,g.floor?21:29,g.start%13,g.floor,true);
+  }
+}
+
+function shootArt(c,s,frame,scale) {
+  const meta=shotsSeen.get(s.id);
+  // 按帧数收回偏移，不靠横向距离。即使竖直发射，三帧后也回到真实弹道。
+  const a=meta?Math.max(0,1-(frame-meta.start)/3)**2:0;
+  const x=s.x+(meta?.dx||0)*a, y=s.y+(meta?.dy||0)*a;
+  const w=Math.max(30,Math.min(42,16/scale)), wobble=Math.sin(frame*.7+s.id);
+  c.save();
+  c.translate(x,y);
+  c.rotate(Math.atan2(s.vy,s.vx));
+  c.scale(w/33,w/33);
+  if (s.rapid) shape(c,'M-47-2L-22-7 -27-12 2-8 1 11 -19 7 -34 12 -29 5Z','#ffd32b',1.3,'#cb4c0a');
+  shape(c,'M-38 0Q-30-4-24-3L-9-7L-8 6Q-15 1-29 2Z','#773711',0);
+  dot(c,-22,6+wobble*3,4,3,'#713410');
+  dot(c,-41,-4-wobble*3,3,2,'#975413');
+  dot(c,-31,8-wobble,2.5,2,'#e89832');
+  c.restore();
+  pile(c,x,y,w,.2*Math.sin(frame*.28+s.id),1+.055*wobble);
+}
+
 // 落地缓冲仅属于表现层。帧序来自物理模拟，不给联机协议增加状态。
 const landings = new Map();
 export function motion(state) {
+  trackMess(state);
   if (!state.frame) landings.clear();
   for (const e of state.events) if (e.type==='land') landings.set(e.id,state.frame);
 }
@@ -185,23 +268,8 @@ export function paint(c,state,id) {
   const me=state.players.find(p=>p.id===id);
   if (me) actors.push(me);
   for (const p of actors) fighter(c,p,p===me,state.frame);
-  for (const s of state.shots) {
-    // 只在离开发射点的最初几帧衔接手臂或管口，不改变模拟坐标和命中判定。
-    const shooter=actors.find(p=>p.id===s.owner);
-    let x=s.x,y=s.y;
-    if (shooter?.throwing && s.vx*shooter.dir>0) {
-      const dx=(s.x-shooter.x)*shooter.dir;
-      const reach=shooter.grounded?21:33;
-      if (dx>=0 && dx<reach+16) {
-        const t=dx/(reach+16);
-        x=shooter.x+shooter.dir*(reach+16*t);
-        y=s.y*t+(shooter.y-(shooter.grounded?44:52))*(1-t);
-      }
-    }
-    c.save(); c.translate(x,y);c.rotate(Math.atan2(s.vy,s.vx));
-    shape(c,'M-36 0L0-8V8Z',s.rapid?'#ff8e13':'#fff9',0);
-    oval(c,0,0,10,10,s.rapid?'#fb7426':'#a34b20',3);
-    oval(c,-1,-4,5,2,'#ffd975'); c.restore();
-  }
+  paintMess(c,state.frame,actors);
+  const scale=Math.min(c.canvas.clientWidth/CFG.width,c.canvas.clientHeight/CFG.height)||1;
+  for (const s of state.shots) shootArt(c,s,state.frame,scale);
   badges(c,actors,id);
 }
