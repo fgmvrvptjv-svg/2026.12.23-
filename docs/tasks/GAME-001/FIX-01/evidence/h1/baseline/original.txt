@@ -1,0 +1,3 @@
+乱斗绘制回归 msedge 131.0.2903.70 568×320 触屏模拟，基线 af864390ea923aab3b5a9a3f371da4682ddb6c4d
+{"width":348,"shots":[{"dx":4,"gaps":[24.7,10.98,2.74,0,0,0,0,0,0],"impact":10,"hp":75},{"dx":0,"gaps":[24.7,10.98,2.74,0,0,0,0,0,0],"impact":10,"hp":75},{"dx":-4,"gaps":[24.7,10.98,2.74,0,0,0,0,0,0],"impact":10,"hp":75}],"launched":5,"hits":5,"hp":25,"floor":[{"frame":27,"changed":243},{"frame":72,"changed":0}],"overlap":{"frames":1235,"before":413,"after":413,"worstFrame":4351,"maxArea":3485}}
+Elapsed 6.96 s, exit 0

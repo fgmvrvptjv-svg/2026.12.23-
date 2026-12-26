@@ -1,0 +1,92 @@
+chromium 关服断网重开和布偶通过，开始 90 秒触屏模拟
+webkit 关服断网重开和布偶通过，开始 90 秒触屏模拟
+chromium 161.0.8219.4 检查 0:02 elapsed 88191 ms 驱动延迟 2191 ms
+webkit 实际用时 91.954 秒
+chromium TimeoutError page.tap: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-key=skill]')[22m
+[2m    - locator resolved to <button class="coral" data-key="skill">…</button>[22m
+[2m  - attempting tap action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m    22 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying tap action[22m
+[2m       - waiting 500ms[22m
+ elapsed 102551 ms
+chromium 结算可见 true 成绩 [
+  '第 1 名 辣椒 13 分',
+  '第 2 名 汽水 10 分',
+  '第 3 名 青豆 9 分',
+  '第 3 名 桃子 9 分',
+  '第 3 名 芥末 9 分',
+  '第 6 名 波波 8 分',
+  '第 7 名 团子 7 分',
+  '第 8 名 我 6 分'
+] 页面错误 0
+chromium 重开 1:30 [
+  '1我 0', '20',
+  '30',    '40',
+  '50',    '60',
+  '70',    '80'
+]
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'1:29' !== '1:30'
+
+    at check (.tmp/fix/h3-before/tests/delayed.js:78:12)
+    at async Promise.allSettled (index 0)
+    at async .tmp/fix/h3-before/tests/delayed.js:86:22 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '1:29',
+  expected: '1:30',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+page.tap: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator('[data-key=skill]')
+    - locator resolved to <button class="coral" data-key="skill">…</button>
+  - attempting tap action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying tap action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying tap action
+      - waiting 100ms
+    22 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying tap action
+       - waiting 500ms
+
+    at check (.tmp\fix\h3-before\tests\delayed.js:58:20)
+    at async .tmp/fix/h3-before/tests/delayed.js:86:22 {
+  log: [
+    "  - waiting for locator('[data-key=skill]')",
+    '    - locator resolved to <button class="coral" data-key="skill">…</button>',
+    '  - attempting tap action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying tap action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying tap action',
+    '      - waiting 100ms',
+    '    22 × waiting for element to be visible, enabled and stable',
+    '       - element is not visible',
+    '     - retrying tap action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+exit 1, duration 114.855229 s
