@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6de5ff">
+<title>大便超人 · 屋顶乱斗</title>
+<link rel="icon" type="image/svg+xml" href="/hero.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/main.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="speaker" viewBox="0 0 32 32"><path d="M3 12H9L16 5V27L9 20H3Z" fill="currentColor"/><path d="M21 11Q26 16 21 21M25 6Q34 16 25 26"/></symbol>
+ <symbol id="silent" viewBox="0 0 32 32"><path d="M3 12H9L16 5V27L9 20H3Z" fill="currentColor"/><path d="M22 12 30 20M30 12 22 20"/></symbol>
+ <symbol id="back" viewBox="0 0 32 32"><path d="M14 6 4 16 14 26M5 16H28"/></symbol>
+ <symbol id="arrow" viewBox="0 0 32 32"><path d="M9 5 22 16 9 27" stroke-width="6"/></symbol>
+ <symbol id="doll" viewBox="0 0 64 64">
+  <path fill="#ffedab" d="M28 23 18 6 30 9 35 3 47 7 39 24Z"/><path fill="#e99650" d="M30 15C58 12 64 52 43 57Q13 66 7 42Q2 19 30 15Z"/>
+  <path fill="#ffdc88" stroke="none" d="M28 17Q51 15 49 37Q46 54 21 54Q1 44 13 26Q18 19 28 17"/>
+  <path d="M18 29 25 36M25 29 18 36M38 30 45 37M45 30 38 37M23 44Q31 50 40 44M30 44V49M35 44V49" stroke-width="3.6"/>
+ </symbol>
+ <symbol id="glove" viewBox="0 0 64 64">
+  <path fill="white" d="M16 40 47 36 50 54 21 61Z"/><path fill="#fa4250" d="M15 48C-4 20 8 10 27 6Q51 1 52 22C65 24 61 39 47 43Z"/>
+  <path fill="#bc2551" d="M19 43Q25 31 43 31Q35 20 50 21Q67 27 47 43L17 48Z"/><path d="M16 23Q18 15 29 14" stroke="white" stroke-width="5"/>
+ </symbol>
+ <symbol id="friends" viewBox="0 0 64 64">
+  <path fill="#338dff" d="M27 49Q10 21 32 16Q50 0 57 29Q68 52 53 53L42 42H27"/>
+  <path fill="#fff" d="M11 26Q16 19 25 23L39 23Q51 20 54 42Q60 64 45 56L35 47H23Q9 67 5 53Q3 39 11 26Z"/>
+  <path d="M19 31V42M14 36H25M38 37H38.2M45 32H45.2" stroke-width="5"/>
+ </symbol>
+ <symbol id="jump" viewBox="0 0 32 32"><path d="M5 16 16 5 27 16M16 6V27" stroke-width="5"/></symbol>
+ <symbol id="fire" viewBox="0 0 32 32"><path d="M7 27C1 27 1 18 7 18Q4 13 11 11Q17 9 14 4Q23 4 22 12Q28 12 25 18C32 18 32 27 25 27Z" fill="#fff5c8"/><path d="M8 18H20"/></symbol>
+ <symbol id="skill" viewBox="0 0 32 32"><path fill="white" d="M6 7H25Q31 7 31 13Q31 19 25 19H18L13 26H4L7 19H2Z"/><path d="M22 8V18M14 7V13M2 4H12"/></symbol>
+ <symbol id="dash" viewBox="0 0 32 32"><path d="M5 6 14 16 5 26M17 6 26 16 17 26" stroke-width="5"/></symbol>
+</svg>
+<div class="scenery"></div>
+<header>
+ <button class="round" id="backBtn" aria-label="返回主页" hidden><svg><use href="#back"/></svg></button>
+ <span id="cache" role="status">检查离线包…</span>
+ <div id="hud" hidden><div id="scores"></div><b id="timer">1:30</b></div>
+ <button class="round" id="help" aria-label="玩法说明">?</button>
+ <button class="round" id="mute" aria-label="静音"><svg><use href="#speaker"/></svg></button>
+</header>
+<main>
+ <section id="home">
+  <img class="hero" src="/hero.svg" alt="">
+  <div class="menu">
+   <h1 aria-label="大便超人"><span data-text="大便">大便</span><span data-text="超人">超人</span></h1>
+   <p class="intro">扔便球、放屁冲刺，争当屋顶乱斗王！</p>
+   <button id="prank" class="mode gold"><svg><use href="#doll"/></svg>单机恶搞<small>逗布偶</small><svg><use href="#arrow"/></svg></button>
+   <button id="solo" class="mode coral"><svg><use href="#glove"/></svg>单机乱斗<small>1–7 名电脑</small><svg><use href="#arrow"/></svg></button>
+   <button id="online" class="mode mint"><svg><use href="#friends"/></svg>好友联机<small>2–8 人</small><svg><use href="#arrow"/></svg></button>
+   <p id="wechat" hidden>微信里如遇声音、触控或缓存受限，点右上角「…」，选择在浏览器中打开。</p>
+  </div>
+ </section>
+ <section id="setup" class="panel" hidden>
+  <h2>单机乱斗</h2>
+  <p>选几个电脑对手？</p>
+  <div id="bots" class="options"></div>
+  <p id="rules"></p>
+  <button id="fight" class="gold">开始乱斗</button>
+ </section>
+ <section id="network" class="panel" hidden>
+  <h2>好友联机</h2>
+  <input id="playerName" maxlength="10" placeholder="我的昵称（选填）" aria-label="我的昵称" autocomplete="off">
+  <button class="gold" id="create">创建房间</button>
+  <form id="joinForm">
+   <input id="code" placeholder="6 位房间号" aria-label="房间号" inputmode="numeric" maxlength="6" autocomplete="off" required>
+   <button id="join" class="mint">加入</button>
+  </form>
+  <p id="netMsg" role="status"></p>
+  <details><summary>联机服务地址</summary><input id="endpoint" type="url" aria-label="联机服务地址" placeholder="默认使用当前网站的 /ws"></details>
+ </section>
+ <section id="room" class="panel" hidden>
+  <h2>房间号 <strong id="roomCode"></strong></h2>
+  <p id="population"></p><div id="members" class="list"></div>
+  <button id="start" class="gold">开始乱斗</button>
+ </section>
+ <section id="joke" class="panel" hidden>
+  <form id="dollForm"><input id="nickname" maxlength="10" aria-label="布偶昵称" placeholder="给布偶起个昵称"><button class="mint">起名</button></form>
+  <canvas width="1080" height="500" id="show" aria-label="超人与布偶"></canvas>
+  <div class="actions"><button id="trick1" class="gold">飞天马桶塞</button><button id="trick2" class="coral">屁屁气球</button><button id="reset">重置</button></div>
+ </section>
+ <section id="playing" hidden>
+  <canvas width="1200" height="600" id="arena" aria-label="屋顶乱斗"></canvas>
+  <div id="keyboard"><span><kbd>A</kbd><kbd>D</kbd> 移动</span><span><kbd>S</kbd> 下跳</span><span><kbd>空格</kbd> 跳跃</span><span><kbd>J</kbd> 投掷</span><span><kbd>K</kbd> 连发 <b id="skillTime"></b></span><span><kbd>L</kbd> 冲刺 <b id="dashTime"></b></span></div>
+  <div id="stick" aria-label="摇杆"><i></i></div>
+  <div id="pad"></div>
+  <div id="rotate">请横过手机继续玩<br><small>旋转不会重新开局</small></div>
+ </section>
+ <section id="result" class="panel" hidden><h2>乱斗结束</h2><p id="verdict"></p><div id="ranks" class="list"></div><button class="gold" id="again">再来一局</button><button id="exit">返回主页</button></section>
+ <section id="guide" class="panel" hidden>
+  <h2>玩法说明</h2>
+  <p>单机恶搞 · 给布偶起名，点两种招式逗它玩。昵称只保存在本机。</p>
+  <p id="guideRules"></p>
+  <p>电脑 · A / D 移动，空格跳，S 下跳。按住 J 扔便球，K 五连发，L 放屁冲刺。</p>
+  <p>手机 · 横屏，左手摇杆移动或下拉穿过平台，右手跳跃、投掷、连发和冲刺。</p>
+  <p>站定投掷会瞄准附近对手，跑起来只瞄前方。冲刺能躲便球。</p>
+  <p>好友联机 · 同一服务下，分享六位房间号，2 人起由房主开局。</p>
+  <p id="offlineGuide"></p>
+  <button id="ok" class="gold">知道了</button>
+ </section>
+</main>
+<div id="toast" role="status" hidden></div>
+</body></html>
