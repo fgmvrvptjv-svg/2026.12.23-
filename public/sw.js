@@ -1,13 +1,13 @@
 // 资源改动时更新版本。完整写入后才允许这版接管页面。
-const version = 'roof-game-v2';
-const assets = ['/', '/style.css', '/hero.svg', '/city.svg', '/main.js', '/game.js',
+const version = 'roof-game-v3';
+const assets = ['/', '/style.css', '/hero.svg', '/icon.svg', '/hero.js', '/city.svg', '/main.js', '/game.js',
   '/art.js', '/prank.js', '/audio.js', '/controls.js'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(version);
     await cache.addAll(assets.map(url => new Request(url, {cache:'reload'})));
-    await self.skipWaiting();
+    // 已有旧版时等最后一个旧标签关闭，避免正在进行的比赛混用新版脚本。
   })());
 });
 

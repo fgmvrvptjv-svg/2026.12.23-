@@ -38,8 +38,7 @@ header>* {pointer-events:auto}
 #help, #help[hidden]+#mute {margin-left:auto}
 main {min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:calc(var(--top) + 66px) var(--side) calc(var(--btm) + 12px)}
 #home {display:flex;align-items:center;justify-content:center;width:100%;max-width:min(97vw,165vh,1550px);padding-right:4%;margin-top:-3vh}
-.hero {width:56%;filter:drop-shadow(0 7px 0 #1d54932e);animation:float 3.6s ease-in-out infinite}
-@keyframes float {50% {transform:translateY(-1.7%) rotate(-1deg)}}
+.hero {width:56%;max-height:81dvh;object-fit:contain;filter:drop-shadow(0 6px 0 #1d54932e)}
 .menu {width:39%; text-align:center; font-size:clamp(15px,min(2.34vw,3.9vh),39px);z-index:1}
 h1 {position:relative;font-weight:1000;line-height:1.16;white-space:nowrap;font-size:3.34em;margin:0 -.35em;letter-spacing:.015em;transform:rotate(-5deg) skewX(-8deg);filter:drop-shadow(0 .065em 0 var(--ink));isolation:isolate}
 h1 span {position:relative;color:#ffe339;-webkit-text-stroke:.021em currentColor;text-shadow:0 .045em #f48714}

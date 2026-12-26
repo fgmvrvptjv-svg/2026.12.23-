@@ -1,5 +1,5 @@
 import { CFG, createGame, step, ranking } from './game.js';
-import { colors, paint } from './art.js';
+import { colors, paint, motion } from './art.js';
 import { controls, release, readKeys, cooldown } from './controls.js';
 import { sound, setMute, unlock } from './audio.js';
 import { prank } from './prank.js';
@@ -117,6 +117,7 @@ on('returnRoom',()=>show('room'));
 function begin() {
   show('playing');
   scoreTag = '';
+  motion(game);
   latestInput = {};
   previous = null;
   debt = 0;
@@ -150,6 +151,7 @@ function sendKeys() {
   inputSentAt = performance.now();
 }
 function effects(state) {
+  motion(state);
   for (const e of state.events) {
     if (e.id===self || e.type==='ko' || e.type==='hit') sound(e.type);
   }

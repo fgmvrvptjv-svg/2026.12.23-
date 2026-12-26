@@ -86,6 +86,9 @@ async function verify(engine, url) {
     await page.waitForSelector('#scores > span:nth-child(8)')
     await layout(page,['#backBtn','#mute','#timer','#scores','#stick','#pad button'])
     await save('eight-narrow')
+    await page.setViewportSize({width:844,height:390})
+    await layout(page,['#backBtn','#mute','#timer','#scores','#stick','#pad button'])
+    await save('eight-844')
     if (errors.length) throw errors[0]
     console.log(engine.name(), browser.version(), '568×180 点击起名', {x,y},
       '昵称已改、未静音，320×568 布偶面板及 568×320 首页、布偶页、八人局控件布局通过')

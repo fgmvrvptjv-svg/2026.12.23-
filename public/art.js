@@ -1,4 +1,5 @@
 import {CFG, PLATFORMS} from './game.js';
+import {hero} from './hero.js';
 
 const ink = '#192040';
 export const colors = ['#ff3f42','#146fff','#ff9b14','#aa4cf6','#04ba79','#ff47b0','#02b9e3','#a1c426'];
@@ -21,41 +22,17 @@ function box(c, x, y, w, h, r, fill, line = 0) {
   if (line) { c.strokeStyle = ink; c.lineWidth = line; c.stroke(); }
 }
 
-export function hero(c,x,y,size,color=0,p={}) {
-  const suit = colors[color], cycle = performance.now()/83;
-  const running = p.grounded && p.vx, foot = running ? Math.sin(cycle)*8 : 0;
-  c.save();
-  c.translate(x,y); c.scale((p.dir || 1)*size/60,size/60);
-  c.lineJoin = c.lineCap = 'round';
-  if (p.hit) c.rotate(-.28);
-  else if (p.dash) c.rotate(.4);
-  else if (running) c.rotate(.09);
-  // 披风、两只靴子、胸章和手套
-  const flap = -10 + (running ? -9 : 0) + Math.sin(cycle*.6)*4;
-  shape(c,'M-8-27 Q-28-29 -36 '+flap+' Q-26 '+(flap-4)+' -7-9Z',suit);
-  for (const side of [-1,1]) {
-    const raised = p.grounded ? Math.max(0,-side*foot*.55) : side === 1 ? 8 : 1;
-    oval(c,side*(7+foot),-4-raised,7,4.7,suit,2.6);
-  }
-  c.translate(0,running ? -Math.abs(foot)*.28 : 0);
-  box(c,-12,-28,24,21,8,'#2370ee',3);
-  shape(c,'M-4-24H7L1-19H6L-4-10 -2-17H-6Z','#ffe337',1.4);
-  oval(c,-14,-16+foot*.48,6,6,suit,2.5);
-  if (p.throwing) box(c,7,-25,19,8,4,'#307aff',2.5);
-  oval(c,p.throwing ? 25 : 15,p.throwing ? -24 : -16-foot*.5,6,6,suit,2.5);
-  // 三层旋涡头盔
-  c.translate(p.hit ? -3 : 0,-25);
-  shape(c,'M-18-20Q-20-28-9-29Q1-30-2-36Q10-35 12-28Q21-26 19-19C32-6 17 2 1 2Q-30 1-18-20Z','#a74621');
-  shape(c,'M-19-17Q-16-21-16-23Q-16-27-8-27Q2-29 1-33Q10-31 10-26Q20-24 17-17Z','#e98731',0);
-  shape(c,'M-16-19Q-5-16 7-21M-8-28Q-1-25 8-28',null,2,'#753323');
-  shape(c,'M-20-14Q-16-21 2-16Q19-20 22-15Q24-4 5-6Q-20-3-20-14Z',ink,1);
-  if (p.hit || p.ko) {
-    shape(c,'M-11-14L-5-8M-5-14L-11-8M9-14L15-8M9-8L15-14',null,2,'white');
-    oval(c,3,-3,4,3,ink);
-  } else {
-    shape(c,'M-13-15L0-12Q-11-4-13-15M6-12L18-15Q16-4 6-12M-5-5H12Q3 3-5-5','white',.8);
-  }
-  c.restore();
+// 落地缓冲仅属于表现层。帧序来自物理模拟，不给联机协议增加状态。
+const landings = new Map();
+export function motion(state) {
+  if (!state.frame) landings.clear();
+  for (const e of state.events) if (e.type==='land') landings.set(e.id,state.frame);
+}
+export function pose(p,frame) {
+  const age=frame-landings.get(p.id);
+  const land=p.grounded && age>=0 && age<10 ? Math.sin(age*Math.PI/10) : 0;
+  const spawn=Math.max(0,(p.shield-CFG.shield+.28)/.28);
+  return {...p,frame,land,spawn};
 }
 
 // 固定平台只画一次，避免每帧在手机上重复构建整张地图。
@@ -158,33 +135,45 @@ function badges(c,players,id) {
   c.restore();
 }
 
-function fighter(c,p,mine) {
-  const color = colors[p.color];
+function fighter(c,p,mine,frame) {
+  const color=colors[p.color];
   c.save();
   if (p.respawn) {
-    const age = CFG.respawn-p.respawn;
-    if (mine || age < .55) {
+    const age=CFG.respawn-p.respawn;
+    if (mine || age<.6) {
       c.translate(p.x,p.y-25);
-      if (age<.55) {
-        c.save(); c.translate(0,-50*Math.sin(age*5.7)); c.rotate(age*9);
-        hero(c,0,25,53,p.color,{ko:true}); c.restore();
+      if (age<.6) {
+        c.save();
+        c.translate(-p.dir*age*20,-50*Math.sin(age*Math.PI/.6));
+        c.rotate(-p.dir*age*5);
+        hero(c,0,25,62,p.color,{ko:true,dir:p.dir,frame});
+        c.restore();
       }
-      c.font='1000 23px "Microsoft YaHei",sans-serif';c.textAlign='center';
-      c.strokeStyle=ink; c.lineWidth=6;c.fillStyle='#ffee38';
-      const t=mine?'复活 '+Math.ceil(p.respawn):'KO!';
-      const offset=mine?Math.max(-p.x+40,Math.min(1160-p.x,0)):0;
-      c.strokeText(t,offset,-20);c.fillText(t,offset,-20);
+      const scale=Math.min(c.canvas.clientWidth/CFG.width,c.canvas.clientHeight/CFG.height)||1;
+      c.font='900 '+Math.max(22,12/scale)+'px "Microsoft YaHei",sans-serif';
+      c.textAlign='center'; c.strokeStyle=ink; c.lineWidth=3/scale; c.fillStyle='#ffee38';
+      const t=age<.6?'KO!':'复活 '+Math.ceil(p.respawn);
+      const offset=mine?Math.max(-p.x+60,Math.min(1140-p.x,0)):0;
+      const y=age<.6?14:-20;
+      c.strokeText(t,offset,y); c.fillText(t,offset,y);
     }
-    c.restore();return;
+    c.restore(); return;
   }
-  const platform = PLATFORMS.filter(q=>q.y>=p.y && p.x>=q.x && p.x<=q.x+q.w).sort((a,b)=>a.y-b.y)[0];
-  if (platform) oval(c,p.x,platform.y-1,27,5,mine?'#ffea2e':'#1920404a',mine?2:0);
-  if (p.dash) for (let i=1;i<=4;i++) oval(c,p.x-p.dir*i*19,p.y-21-(i%2)*5,19-i,16-i,'#dcff7a',2);
-  if (p.shield) oval(c,p.x,p.y-31,39,39,'#faffff9c',2);
-  hero(c,p.x,p.y,60,p.color,p);
+  const platform=PLATFORMS.filter(q=>q.y>=p.y && p.x>=q.x && p.x<=q.x+q.w).sort((a,b)=>a.y-b.y)[0];
+  if (platform) oval(c,p.x,platform.y-1,21,4,mine?'#ffea2e':'#1920404a',mine?1.5:0);
+  if (p.dash) for (let i=1;i<=4;i++) oval(c,p.x-p.dir*i*18,p.y-21-(i%2)*5,18-i,15-i,'#dcff7a',2);
+  if (p.shield) oval(c,p.x,p.y-32,34,37,'#faffff98',1.5);
+  hero(c,p.x,p.y,64,p.color,pose(p,frame));
+  if (p.throwing>.10) {
+    c.save();
+    c.translate(p.x,p.y); c.scale(p.dir,1);
+    c.translate(p.grounded?22:34,p.grounded?-44:-52);
+    shape(c,'M0 0L9 -8 7 -2 15 0 6 3 8 8Z',p.skillCd>CFG.skillCd-.6?'#ffbe27':'#fff',1.5);
+    c.restore();
+  }
   if (p.hit) {
-    c.translate(p.x+20,p.y-42);
-    shape(c,'M0-21 6-6 20-10 12 3 22 12 6 10 0 24 -5 8 -19 13 -10-1 -19-10 -6-6Z','#fff333',2.5,color);
+    c.translate(p.x-p.dir*14,p.y-34);
+    shape(c,'M0-16 5-5 17-8 10 2 16 11 4 8 0 17 -4 7 -14 11 -8-1 -15-8 -4-5Z','#fff333',2,color);
   }
   c.restore();
 }
@@ -195,9 +184,21 @@ export function paint(c,state,id) {
   const actors = state.players.filter(p=>p.id!==id);
   const me=state.players.find(p=>p.id===id);
   if (me) actors.push(me);
-  for (const p of actors) fighter(c,p,p===me);
+  for (const p of actors) fighter(c,p,p===me,state.frame);
   for (const s of state.shots) {
-    c.save(); c.translate(s.x,s.y);c.rotate(Math.atan2(s.vy,s.vx));
+    // 只在离开发射点的最初几帧衔接手臂或管口，不改变模拟坐标和命中判定。
+    const shooter=actors.find(p=>p.id===s.owner);
+    let x=s.x,y=s.y;
+    if (shooter?.throwing && s.vx*shooter.dir>0) {
+      const dx=(s.x-shooter.x)*shooter.dir;
+      const reach=shooter.grounded?21:33;
+      if (dx>=0 && dx<reach+16) {
+        const t=dx/(reach+16);
+        x=shooter.x+shooter.dir*(reach+16*t);
+        y=s.y*t+(shooter.y-(shooter.grounded?44:52))*(1-t);
+      }
+    }
+    c.save(); c.translate(x,y);c.rotate(Math.atan2(s.vy,s.vx));
     shape(c,'M-36 0L0-8V8Z',s.rapid?'#ff8e13':'#fff9',0);
     oval(c,0,0,10,10,s.rapid?'#fb7426':'#a34b20',3);
     oval(c,-1,-4,5,2,'#ffd975'); c.restore();

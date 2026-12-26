@@ -1,4 +1,4 @@
-import { hero } from './art.js'
+import { hero } from './hero.js'
 import { sound } from './audio.js'
 
 const show = document.querySelector('#show')
@@ -208,18 +208,19 @@ function draw(now) {
   last = t
   c.lineJoin = c.lineCap = 'round'
   roof()
-  oval(225, 428, 135, 18, '#913d502f', 0)
+  oval(225, 428, 85, 13, '#913d502f', 0)
   const air = ramp(b, 1.12, 1.69) - ramp(b, 2.48, 3.24)
   const up = ramp(b, 1.49, 2.13) - ramp(b, 2.98, 3.36)
   const fly = ramp(b, 2.48, 3.36)
   const x = 797 - 150 * Math.sin(2 * Math.PI * fly)
   const y = 428 - up * (96 + 8 * Math.sin(b * 12))
   oval(x, 429, 120 - 63 * up, 17 - 8 * up, '#913d502f', 0)
-  const turn = b > .08 && b < .91
   const push = pulse(a, 0, .35) + pulse(b, .1, .56)
-  const jump = pulse(a, .31, .8) + pulse(b, .33, .88)
-  hero(c, 229 + jump * (turn ? -34 : 30), 428 - jump * 48, 239 - push * 33, 0, {
-    dir: turn ? -1 : 1, throwing: a > .28 && a < .79 ? .15 : 0,
+  const jump = pulse(b,.34,.98)
+  const shoot = a>.31 && a<.69 ? (1-(a-.31)/.38)*.18 :
+    b>.39 && b<.9 ? (1-(b-.39)/.51)*.18 : 0
+  hero(c, 232 + jump * 15, 428 - jump * 55, 312, 0, {
+    dir: 1, throwing:shoot, frame:now*.06, crouch:push, land:pulse(b,.98,1.2),
     grounded: !jump, hit: 0, dash: 0, vx: 0,
   })
 
@@ -241,19 +242,19 @@ function draw(now) {
       if (a >= .93 && a < 2) at(0, -78, .08 * Math.sin(a * 24), plunger)
     })
   })
-  if (a > 0 && a < .93) {
+  if (a > .32 && a < .93) {
     const p = ramp(a, .35, .93)
-    at(396 + 401 * p, 261 - 62 * p - 118 * Math.sin(Math.PI * p), -2.35 * (1 - p), plunger)
+    at(353 + 444 * p, 216 - 17 * p - 101 * Math.sin(Math.PI * p), -1.57 * (1 - p), plunger)
   }
   burst(796, 199, ramp(a, .93, 1.27), '#ffed2e')
   burst(796, 293, ramp(a, 1.54, 1.95), '#ffed2e')
   if (a > 1.8 && a < 3.22) label('我还有个小号！', 644, 147, '#fff179')
 
   // 误吞气球后布偶本身鼓成一颗球，漏气时反冲飞出弧线。
-  if (b > .3 && b < 1.32) {
-    const p = ramp(b, .35, 1.31)
-    const size = ramp(b, .3, .66) - ramp(b, 1.06, 1.32)
-    at(329 + 454 * p, 338 - 28 * p - 126 * Math.sin(p * Math.PI), p * 1.4, () => {
+  if (b > .46 && b < 1.32) {
+    const p = ramp(b, .46, 1.31)
+    const size = ramp(b, .46, .72) - ramp(b, 1.06, 1.32)
+    at(388 + 395 * p, 137 + 173 * p - 91 * Math.sin(p * Math.PI), p * 1.4, () => {
       c.scale(size, size)
       balloon()
     })

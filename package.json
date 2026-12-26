@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/*.test.js",
@@ -12,8 +14,15 @@
     "test:controls": "node tests/controls.js",
     "test:engines": "node tests/engines.js",
     "test:layout": "node tests/layout.js",
-    "test:review": "node tests/review-timing.js"
+    "test:review": "node tests/review-timing.js",
+    "test:upgrade": "node tests/upgrade.js",
+    "test:art": "node tests/art.js"
   },
-  "dependencies": { "ws": "^8.18.3" },
-  "devDependencies": { "playwright": "^1.56.1" }
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "gifenc": "1.0.3",
+    "playwright": "^1.56.1"
+  }
 }

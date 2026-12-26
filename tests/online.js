@@ -24,7 +24,7 @@ async function until(check, label, timeout = 6000) {
 
 // 只监听线上消息，不读取或修改客户端游戏对象。每秒保存一次快照，用于逐端比对。
 function monitor() {
-  const m = { snapshots: new Map(), moves: new Set(), shots: new Set(), hurt: new Set() }
+  const m = { snapshots: new Map(), moves: new Set(), shots: new Set(), hurt: new Set(), airborne:new Map() }
   m.read = payload => {
     const msg = JSON.parse(payload.toString())
     if (msg.type === 'error') errors.push(Error(msg.message))
@@ -45,6 +45,10 @@ function monitor() {
     for (const p of s.players) {
       if (p.vx && s.time > 87) m.moves.add(p.id)
       if (p.hp < 100) m.hurt.add(p.id)
+      if (!p.grounded && p.throwing && !m.airborne.has(p.id)) {
+        const ball=s.shots.find(b=>b.owner===p.id)
+        if (ball) m.airborne.set(p.id,[s.frame,p.dir,Math.sign(ball.vx)])
+      }
     }
     for (const shot of s.shots) m.shots.add(shot.owner)
   }
@@ -133,8 +137,18 @@ async function play(pc, mobile) {
   await Promise.all([keys.down('d'), touch('touchMove', { x: stick.x - 24, y: stick.y })])
   await wait(180)
   await Promise.all([keys.up('d'), touch('touchEnd')])
+  const jump = await center('[data-key=jump]')
+  await Promise.all([keys.down('Space'),touch('touchStart',jump)])
+  await until(()=>pc.m.latest.players.every(p=>!p.grounded),'两端起跳')
+  await Promise.all([keys.up('Space'),touch('touchEnd')])
+  await wait(190)
   const fire = await center('[data-key=fire]')
   await Promise.all([keys.down('j'), touch('touchStart', fire)])
+  await until(()=>[pc,mobile].every(({m})=>m.airborne.size===2),'双方空中出手')
+  assert.deepEqual(pc.m.airborne,mobile.m.airborne)
+  assert.deepEqual(pc.m.airborne.get(pc.m.room.id).slice(1),[1,1])
+  assert.deepEqual(pc.m.airborne.get(mobile.m.room.id).slice(1),[-1,-1])
+  console.log('双方空中发射首帧、朝向和球速方向一致', [...pc.m.airborne.values()])
   await until(() => [pc, mobile].every(({ m }) => m.shots.size === 2 && m.hurt.size === 2), '双方投掷并受击')
   for (const { m } of [pc, mobile]) assert.equal(m.moves.size, 2, '两端都应看到双方移动')
   await keys.down('k')
