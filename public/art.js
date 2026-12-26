@@ -165,6 +165,7 @@ buildStage(stage.getContext('2d'));
 // 画布可能被 object-fit 留白，按有效绘制比例反推字号，小屏用编号代替挤在一起的昵称。
 export function badgeLayout(players,id,scale) {
   const font = Math.max(16,12.5/scale);
+  const edge = Math.max(2,Math.ceil(.75/scale));
   const small = scale < .72;
   const used = [];
   const living = players.filter(p=>!p.respawn);
@@ -178,8 +179,8 @@ export function badgeLayout(players,id,scale) {
     // 优先紧挨头顶，扎堆时向两侧或上一行错开，移开后的标记用引线指回角色。
     for (const row of [0,-1,1,-2,2]) {
       for (const col of [0,1,-1,2,-2,3,-3]) {
-        const x=Math.max(2,Math.min(CFG.width-w-2,p.x-w/2+col*(w+4)));
-        const y=Math.max(2,Math.min(CFG.height-h-2,p.y-67-h+row*(h+4)));
+        const x=Math.max(edge,Math.min(CFG.width-w-edge,p.x-w/2+col*(w+4)));
+        const y=Math.max(edge,Math.min(CFG.height-h-edge,p.y-67-h+row*(h+4)));
         const block={x,y,w,h};
         const loss = used.some(b=>overlaps(block,b)) ? 10000 : 0;
         const penalty = areas.some(a=>overlaps(a,block)) ? 1000 : 0;
@@ -197,15 +198,53 @@ export function badgeLayout(players,id,scale) {
   return used;
 }
 
+// 本人的倒计时优先显示在上方正中。给字形、文字描边和牌边留足空间，
+// 扎堆时从中间向两侧、再向下一行找空位，不挪玩家的编号和血条。
+function respawnPrompt(c,me,scale,layout,leaders) {
+  const text='复活 '+Math.ceil(me.respawn);
+  c.save();
+  c.font='900 '+Math.max(22,12/scale)+'px "Microsoft YaHei",sans-serif';
+  c.textAlign='center'; c.lineJoin='round';
+  c.strokeStyle=ink; c.lineWidth=3/scale; c.fillStyle='#ffee38';
+  const m=c.measureText(text);
+  const pad=Math.ceil(3/scale)+2;
+  const w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight+2*pad;
+  const h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent+2*pad;
+  const zones=[...layout];
+  for (const {p} of layout) zones.push({x:p.x-27,y:p.y-67,w:54,h:70});
+  for (const [x,y,u,v] of leaders) {
+    zones.push({x:Math.min(x,u),y:Math.min(y,v),w:Math.abs(x-u),h:Math.abs(y-v)});
+  }
+  let left=(CFG.width-w)/2, top=0;
+  search: for (let y=0;y+h<=CFG.height;y+=h) {
+    for (let i=0;i<CFG.width/w;i++) {
+      const x=left+(i%2?-1:1)*Math.ceil(i/2)*w;
+      if (x<0 || x+w>CFG.width) continue;
+      if (zones.some(b=>x<b.x+b.w && x+w>b.x && y<b.y+b.h && y+h>b.y)) continue;
+      left=x; top=y;
+      break search;
+    }
+  }
+  const x=left+pad+m.actualBoundingBoxLeft, y=top+pad+m.actualBoundingBoxAscent;
+  c.strokeText(text,x,y); c.fillText(text,x,y);
+  c.restore();
+}
+
 function badges(c,players,id) {
   const scale=Math.min(c.canvas.clientWidth/CFG.width,c.canvas.clientHeight/CFG.height) || 1;
   const layout=badgeLayout(players,id,scale);
-  c.save();
+  const leaders=[];
   for (const {x,y,w,h,p} of layout) {
     if (Math.abs(x+w/2-p.x)>w*.45 || Math.abs(y+h-p.y+67)>5) {
-      c.beginPath(); c.moveTo(x+w/2,y+h/2); c.lineTo(p.x,p.y-60);
-      c.lineWidth=1.3/scale; c.strokeStyle=ink; c.stroke();
+      leaders.push([x+w/2,y+h/2,p.x,p.y-60]);
     }
+  }
+  const me=players.find(p=>p.id===id);
+  if (me?.respawn && CFG.respawn-me.respawn>=.6) respawnPrompt(c,me,scale,layout,leaders);
+  c.save();
+  for (const [x,y,u,v] of leaders) {
+    c.beginPath(); c.moveTo(x,y); c.lineTo(u,v);
+    c.lineWidth=1.3/scale; c.strokeStyle=ink; c.stroke();
   }
   for (const {x,y,w,h,font,label,mine,p} of layout) {
     box(c,x,y,w,h,font*.36,mine?'#ffed44':'#fff',1.5/scale);
@@ -223,22 +262,18 @@ function fighter(c,p,mine,frame) {
   c.save();
   if (p.respawn) {
     const age=CFG.respawn-p.respawn;
-    if (mine || age<.6) {
+    if (age<.6) {
       c.translate(p.x,p.y-25);
-      if (age<.6) {
-        c.save();
-        c.translate(-p.dir*age*20,-50*Math.sin(age*Math.PI/.6));
-        c.rotate(-p.dir*age*5);
-        hero(c,0,25,62,p.color,{ko:true,dir:p.dir,frame});
-        c.restore();
-      }
+      c.save();
+      c.translate(-p.dir*age*20,-50*Math.sin(age*Math.PI/.6));
+      c.rotate(-p.dir*age*5);
+      hero(c,0,25,62,p.color,{ko:true,dir:p.dir,frame});
+      c.restore();
       const scale=Math.min(c.canvas.clientWidth/CFG.width,c.canvas.clientHeight/CFG.height)||1;
       c.font='900 '+Math.max(22,12/scale)+'px "Microsoft YaHei",sans-serif';
       c.textAlign='center'; c.strokeStyle=ink; c.lineWidth=3/scale; c.fillStyle='#ffee38';
-      const t=age<.6?'KO!':'复活 '+Math.ceil(p.respawn);
       const offset=mine?Math.max(-p.x+60,Math.min(1140-p.x,0)):0;
-      const y=age<.6?14:-20;
-      c.strokeText(t,offset,y); c.fillText(t,offset,y);
+      c.strokeText('KO!',offset,14); c.fillText('KO!',offset,14);
     }
     c.restore(); return;
   }
