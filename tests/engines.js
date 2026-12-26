@@ -5,7 +5,7 @@ import { mkdir } from 'node:fs/promises'
 import { chromium, webkit } from 'playwright'
 import { createServer } from '../server.js'
 
-const folder = 'docs/tasks/GAME-001/evidence/'
+const folder = 'docs/tasks/GAME-001/ART-01/evidence/'
 const server = createServer({ seconds:6 })
 const browsers = [], errors = []
 async function player(engine, width, height, url) {
@@ -42,12 +42,13 @@ try {
   await guest.fill('#code',await host.textContent('#roomCode'))
   await guest.tap('#join')
   await host.tap('#start')
-  for (const [page,name] of [[host,'webkit'],[guest,'chromium']]) {
+  await Promise.all([[host,'webkit'],[guest,'chromium']].map(async ([page,name])=>{
+    await page.waitForSelector('#arena')
     await page.tap('[data-key=skill]')
     await page.waitForSelector('[data-key=skill] b')
     await page.tap('[data-key=fire]')
     await page.screenshot({path:folder+name+'-match.png'})
-  }
+  }))
   await Promise.all([host,guest].map(p=>p.waitForSelector('#result')))
   const lines = p=>p.locator('.rank-row').allTextContents().then(rows=>rows.map(r=>r.replace('（我）','')))
   assert.deepEqual(await lines(host),await lines(guest))

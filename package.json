@@ -10,7 +10,9 @@
     "test:browser": "node tests/browser.js",
     "test:online": "node tests/online.js",
     "test:controls": "node tests/controls.js",
-    "test:engines": "node tests/engines.js"
+    "test:engines": "node tests/engines.js",
+    "test:layout": "node tests/layout.js",
+    "test:review": "node tests/review-timing.js"
   },
   "dependencies": { "ws": "^8.18.3" },
   "devDependencies": { "playwright": "^1.56.1" }

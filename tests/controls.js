@@ -9,7 +9,7 @@ import { createServer } from '../server.js'
 
 const channel = process.env.CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium')
 const browser = await chromium.launch({ channel })
-const dir = 'docs/tasks/GAME-001/evidence/'
+const dir = 'docs/tasks/GAME-001/ART-01/evidence/'
 const server = createServer()
 const errors = []
 const narrow = {width:568,height:320}, wide = {width:932,height:430}
@@ -38,7 +38,10 @@ try {
   const center = async selector=>{
     const {x,y,width,height}=await page.locator(selector).boundingBox()
     assert.ok(x>=0 && y>=0 && x+width<=page.viewportSize().width+1 && y+height<=page.viewportSize().height+1,selector+' 超出屏幕')
-    return {x:x+width/2,y:y+height/2,id:selector==='#stick'?1:2}
+    const point={x:x+width/2,y:y+height/2,id:selector==='#stick'?1:2}
+    assert.ok(await page.locator(selector).evaluate((el,{x,y})=>
+      el.contains(document.elementFromPoint(x,y)),point),selector+' 中心被其他控件挡住')
+    return point
   }
   await page.goto(url)
   await page.waitForSelector('#cache.ready')
@@ -46,12 +49,17 @@ try {
   assert.equal(await page.getAttribute('#mute','aria-label'),'开启声音')
   await page.tap('#mute')
   await page.tap('#prank')
+  assert.equal(await page.getAttribute('#mute','aria-label'),'静音')
+  assert.equal(await page.getAttribute('#show','data-name'),'小布袋')
   await page.fill('#nickname','小布偶')
   // 缩短视口只验证表单重排，不模拟手机输入法本身。
   await page.setViewportSize({width:568,height:180})
   await page.locator('#dollForm').scrollIntoViewIfNeeded()
   await center('#dollForm button')
   await page.tap('#dollForm button')
+  assert.equal(await page.getAttribute('#show','data-name'),'小布偶')
+  assert.equal(await page.getAttribute('#mute','aria-label'),'静音','起名不能误触静音')
+  console.log('568×180 短视口点击起名，昵称已改为小布偶，声音保持开启')
   await page.setViewportSize(narrow)
   await page.tap('#backBtn')
   await page.tap('#solo')

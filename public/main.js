@@ -11,6 +11,7 @@ const sections = [...document.querySelectorAll('main > section')];
 let screen = 'home', muted = false, botCount = 3, toastTimer;
 let game, room, socket, self, animation, last, debt, scoreTag, lastStep = 0;
 let latestInput = {}, inputSentAt, connectTimer, previous, receivedAt, lastPacket;
+let deadline, hiddenAt;
 
 function toast(message) {
   clearTimeout(toastTimer);
@@ -90,7 +91,8 @@ window.visualViewport?.addEventListener('resize',revealInput);
 document.addEventListener('focusin',()=>setTimeout(revealInput,300));
 
 const rules = CFG.seconds+' 秒一局，击倒得 1 分，倒地后自动复活。时间到按分数排名，同分并列。';
-$('guideRules').textContent = $('rules').textContent = rules;
+$('rules').textContent = rules;
+$('guideRules').textContent = rules+'单机切到后台时暂停，联机继续计时。';
 for (let n=1; n<=7; n++) {
   const b=document.createElement('button');
   b.textContent = n;
@@ -110,6 +112,7 @@ function single() {
 }
 on('fight',single);
 on('again',()=>room ? send({type:'start'}) : single());
+on('returnRoom',()=>show('room'));
 
 function begin() {
   show('playing');
@@ -118,6 +121,8 @@ function begin() {
   previous = null;
   debt = 0;
   last = performance.now();
+  deadline = last + game.time*1000;
+  hiddenAt = document.hidden ? last : null;
   controls(true,keys=>{
     if (!room) return;
     latestInput=keys;
@@ -125,6 +130,21 @@ function begin() {
   });
   frame(last);
 }
+// 单机只在页面隐藏时暂停。恢复时同时平移截止时间和上一帧时间，
+// 不把后台的时间算进倒计时或物理补算。联机始终跟随服务器。
+document.addEventListener('visibilitychange',()=>{
+  if (screen!=='playing' || room) return;
+  const now = performance.now();
+  if (document.hidden && hiddenAt===null) {
+    hiddenAt = now;
+    cancelAnimationFrame(animation);
+  } else if (!document.hidden && hiddenAt!==null) {
+    deadline += now-hiddenAt;
+    last += now-hiddenAt;
+    hiddenAt = null;
+    frame(now);
+  }
+});
 function sendKeys() {
   send({type:'input',keys:latestInput});
   inputSentAt = performance.now();
@@ -148,14 +168,22 @@ function smooth(now) {
 }
 
 function frame(now) {
+  if (screen!=='playing') return;
   if (room) {
     if (now-inputSentAt>200 && Object.keys(latestInput).length) sendKeys();
   } else {
-    debt += Math.min(250,now-last);
+    if (hiddenAt!==null) return;
+    now = Math.max(now,last);
+    // 只限制单帧要做的物理计算量，前台时间按真实经过的毫秒数计算。
+    debt += Math.min(250,Math.min(now,deadline)-last);
     while (debt >= 1000/CFG.hz && !game.done) {
       step(game,{[self]:readKeys()});
       effects(game);
       debt -= 1000/CFG.hz;
+    }
+    if (now>=deadline) {
+      game.time = 0;
+      game.done = true;
     }
   }
   last = now;
@@ -167,7 +195,7 @@ function frame(now) {
   paint(ctx,smooth(now),self);
   cooldown('skill',player.skillCd);
   cooldown('dash',player.dashCd);
-  const sec=Math.ceil(game.time);
+  const sec=Math.ceil(room ? game.time : (deadline-now)/1000);
   const clock = Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
   if ($('timer').textContent!==clock) $('timer').textContent=clock;
   const tag=game.players.map(p=>p.id+':'+p.score).join('/');
@@ -176,8 +204,10 @@ function frame(now) {
     $('scores').replaceChildren(...game.players.map(p=>{
       const badge=document.createElement('span');
       if (p.id===self) badge.className='mine';
-      badge.title=p.name;
-      badge.append(dot(p),(p.id===self?'我 ':'')+p.score);
+      badge.title=(p.color+1)+' 号 · '+p.name;
+      const marker=dot(p);
+      marker.textContent=p.color+1;
+      badge.append(marker,(p.id===self?'我 ':'')+p.score);
       return badge;
     }));
   }
@@ -200,9 +230,11 @@ function row(p,ranked) {
   return line;
 }
 function nextRound() {
+  const alone = room && room.roster.length<2;
   const wait = room && room.host!==self;
-  $('again').disabled=!!wait;
-  $('again').textContent=wait?'等待房主再开一局':'再来一局';
+  $('returnRoom').hidden=!room;
+  $('again').disabled=!!(alone || wait);
+  $('again').textContent=alone?'等待好友加入':wait?'等待房主再开一局':'再来一局';
 }
 function settle() {
   show('result');
@@ -234,7 +266,14 @@ function connectionHint(message) {
   $('netMsg').textContent=message || (navigator.onLine?'邀请好友输入房间号，2 人就能开局。':'好友联机需要联网，恢复后可重试。');
 }
 function failed(message) {
+  const keepResult = screen==='result' && room;
   disconnect();
+  if (keepResult) {
+    $('returnRoom').hidden=true;
+    $('again').disabled=true;
+    $('again').textContent='连接已断开，请返回主页重新联机';
+    return toast(message);
+  }
   show('network');
   connectionHint(message);
 }
@@ -275,15 +314,17 @@ function connect(type) {
     if (m.type==='room') {
       clearTimeout(connectTimer);
       room=m; self=m.id;
-      if (m.phase==='lobby') {
-        if (screen!=='room') show('room');
+      if (m.phase!=='playing') {
+        // 更新房主和人数时，留在本机的成绩表不动。补进来的新人直接看房间。
+        if (screen==='result') nextRound();
+        else if (screen!=='room') show('room');
         $('roomCode').textContent=m.code;
         $('population').textContent=m.roster.length+' / 8 人 · 把房间号告诉好友';
         $('members').replaceChildren(...m.roster.map(p=>row(p,false)));
         const alone=m.roster.length<2;
         $('start').textContent=alone?'等待好友加入':self===m.host?'开始乱斗':'等待房主开局';
         $('start').disabled=alone || self!==m.host;
-      } else if (m.phase==='over') nextRound();
+      }
     }
     if (m.type==='state') {
       previous=game;

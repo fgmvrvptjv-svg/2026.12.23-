@@ -104,7 +104,9 @@ function advance(room, now) {
     room.events = [];
   }
   if (room.game.done) {
+    // 最后一帧已送达各端，结算页由玩家自己保留。房间此时可以补人。
     room.phase = 'over';
+    room.game = null;
     describe(room);
   }
 }
@@ -118,8 +120,8 @@ function leave(room, user) {
     room.host = room.users.keys().next().value;
     message += '，新房主是' + room.users.get(room.host).player.name;
   }
-  if (room.users.size < 2) {
-    if (room.phase === 'playing') message += '。人数不足，本局结束';
+  if (room.phase === 'playing' && room.users.size < 2) {
+    message += '。人数不足，本局结束';
     room.phase = 'lobby';
     room.game = null;
   } else if (room.phase === 'playing') {
@@ -177,7 +179,7 @@ export function createServer({ seconds = CFG.seconds, heartbeatMs = 5000 } = {})
         const target = rooms.get(code);
         if (!target) return error('房间号有误或房间已解散，请重新输入');
         if (target.users.size >= maxPlayers) return error('房间已满，最多 8 人');
-        if (target.phase !== 'lobby') return error('本房间已开局，请另建房间');
+        if (target.phase === 'playing') return error('本房间已开局，请另建房间');
         room = target;
         addPlayer(room, user, msg.name);
       } else if (msg?.type === 'start') {

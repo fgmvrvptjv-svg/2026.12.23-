@@ -102,25 +102,59 @@ function buildStage(c) {
 }
 buildStage(stage.getContext('2d'));
 
-function badge(c,p,mine) {
-  const x = Math.max(36,Math.min(CFG.width-36,p.x));
-  const y = Math.max(32,p.y-80);
-  c.save(); c.translate(x,y);
-  if (c.canvas.clientWidth<840) c.scale(1.3,1.23);
-  c.fillStyle=ink; c.textAlign='center';
-  c.font='bold 21px "Microsoft YaHei",sans-serif';
-  if (mine) {
-    box(c,-26,-30,52,27,10,'#ffee38',3);
-    shape(c,'M-8-4H8L0 4Z','#ffee38',2);
-    c.fillStyle=ink; c.fillText('我',0,-9);
-  } else {
-    c.font='bold 19px "Microsoft YaHei",sans-serif';
-    c.lineWidth=4; c.strokeStyle='#fff';
-    const name = Array.from(p.name).slice(0,4).join('');
-    c.strokeText(name,0,-6,72); c.fillText(name,0,-6,72);
+// 画布可能被 object-fit 留白，按有效绘制比例反推字号，小屏用编号代替挤在一起的昵称。
+export function badgeLayout(players,id,scale) {
+  const font = Math.max(16,12.5/scale);
+  const small = scale < .72;
+  const used = [];
+  const living = players.filter(p=>!p.respawn);
+  const areas = living.map(p=>({x:p.x-20,y:p.y-64,w:40,h:64}));
+  const overlaps=(a,b)=>a.x < b.x+b.w+2 && a.x+a.w+2 > b.x && a.y < b.y+b.h+2 && a.y+a.h+2 > b.y;
+  for (const p of living.sort((a,b)=>Number(b.id===id)-Number(a.id===id))) {
+    const mine = p.id===id;
+    const label = (mine?'我 ':'')+(p.color+1)+(mine||small?'':' '+Array.from(p.name).slice(0,3).join(''));
+    const w=Math.ceil(font*(mine?2.6:small?1.95:4.5)), h=Math.ceil(font*1.65);
+    let best, cost=Infinity;
+    // 优先紧挨头顶，扎堆时向两侧或上一行错开，移开后的标记用引线指回角色。
+    for (const row of [0,-1,1,-2,2]) {
+      for (const col of [0,1,-1,2,-2,3,-3]) {
+        const x=Math.max(2,Math.min(CFG.width-w-2,p.x-w/2+col*(w+4)));
+        const y=Math.max(2,Math.min(CFG.height-h-2,p.y-67-h+row*(h+4)));
+        const block={x,y,w,h};
+        const loss = used.some(b=>overlaps(block,b)) ? 10000 : 0;
+        const penalty = areas.some(a=>overlaps(a,block)) ? 1000 : 0;
+        const score=loss+penalty+Math.abs(col)*12+Math.abs(row)*18+(row>0?20:0);
+        if (score<cost) {
+          cost=score;
+          best={...block,label,font,p,mine};
+        }
+        if (!cost) break;
+      }
+      if (!cost) break;
+    }
+    used.push(best);
   }
-  box(c,-29,5,58,10,4,'#fff',3);
-  if (p.hp>0) box(c,-27,7,54*p.hp/CFG.hp,6,2,colors[p.color]);
+  return used;
+}
+
+function badges(c,players,id) {
+  const scale=Math.min(c.canvas.clientWidth/CFG.width,c.canvas.clientHeight/CFG.height) || 1;
+  const layout=badgeLayout(players,id,scale);
+  c.save();
+  for (const {x,y,w,h,p} of layout) {
+    if (Math.abs(x+w/2-p.x)>w*.45 || Math.abs(y+h-p.y+67)>5) {
+      c.beginPath(); c.moveTo(x+w/2,y+h/2); c.lineTo(p.x,p.y-60);
+      c.lineWidth=1.3/scale; c.strokeStyle=ink; c.stroke();
+    }
+  }
+  for (const {x,y,w,h,font,label,mine,p} of layout) {
+    box(c,x,y,w,h,font*.36,mine?'#ffed44':'#fff',1.5/scale);
+    c.fillStyle=ink; c.textAlign='center'; c.textBaseline='middle';
+    c.font='900 '+font+'px "Microsoft YaHei",sans-serif';
+    c.fillText(label,x+w/2,y+font*.65,w-font*.27);
+    box(c,x+font*.1,y+h-font*.42,w-font*.2,font*.38,font*.2,ink);
+    box(c,x+font*.16,y+h-font*.36,(w-font*.32)*p.hp/CFG.hp,font*.26,font*.13,colors[p.color]);
+  }
   c.restore();
 }
 
@@ -168,5 +202,5 @@ export function paint(c,state,id) {
     oval(c,0,0,10,10,s.rapid?'#fb7426':'#a34b20',3);
     oval(c,-1,-4,5,2,'#ffd975'); c.restore();
   }
-  for (const p of actors) if (!p.respawn) badge(c,p,p===me);
+  badges(c,actors,id);
 }

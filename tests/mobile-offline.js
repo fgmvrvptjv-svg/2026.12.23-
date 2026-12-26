@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 import { createServer } from '../server.js'
 
-const folder = 'docs/tasks/GAME-001/evidence/'
+const folder = 'docs/tasks/GAME-001/ART-01/evidence/'
 await mkdir(folder,{recursive:true})
 async function check(engine) {
   const server = createServer()
@@ -53,6 +53,7 @@ async function check(engine) {
       await page.waitForTimeout(720)
     }
     await page.waitForSelector('#result')
+    console.log(name,'实际用时',(Date.now()-start)/1000,'秒')
     assert.ok(Date.now()-start>=89000)
     assert.equal(await page.locator('.rank-row').count(),8)
     await page.screenshot({path:folder+name+'-offline.png'})

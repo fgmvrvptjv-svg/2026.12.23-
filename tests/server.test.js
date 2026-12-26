@@ -174,6 +174,32 @@ test('成员离开及房主移交后继续，只剩一人返回大厅，可邀�
   assert.equal((await friend.next('state')).state.players.length, 2);
 });
 
+for (const first of [0, 1]) {
+  test('结算后' + (first ? '客人' : '房主') + '先离开，保留结算状态并允许补人再开', async t => {
+    const { createRoom, connect } = await fixture(t, { seconds: 0.4 });
+    const { code, players } = await createRoom(2);
+    const stay = players[1 - first];
+    players[0].send({ type: 'start' });
+    await Promise.all(players.map(user => user.next('room', r => r.phase === 'over')));
+    players[first].close();
+    const alone = await stay.next('room');
+    assert.equal(alone.phase, 'over');
+    assert.equal(alone.host, stay.id);
+    assert.equal(alone.roster.length, 1);
+    stay.send({ type: 'start' });
+    assert.match((await stay.next('error')).message, /2 人/);
+    const newcomer = await connect();
+    newcomer.send({ type: 'join', code });
+    const joined = await newcomer.next('room');
+    assert.equal(joined.host, stay.id);
+    assert.equal(joined.phase, 'over');
+    stay.send({ type: 'start' });
+    const { state } = await newcomer.next('state');
+    assert.deepEqual(state.players.map(p => p.id), [stay.id, joined.id]);
+    assert.ok(state.players.every(p => p.score === 0 && p.hp === CFG.hp));
+  });
+}
+
 test('停止上报按键后自动松手，心跳超时后释放座位', async t => {
   const { createRoom, connect } = await fixture(t, { heartbeatMs: 250 });
   const { code, players: [host, guest] } = await createRoom(2);
