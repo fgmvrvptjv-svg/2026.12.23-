@@ -6,7 +6,7 @@ import { chromium } from 'playwright'
 import { createServer } from '../server.js'
 
 const full = process.argv.includes('--full')
-const dir = 'docs/tasks/GAME-001/PRANK-01/evidence/'
+const dir = 'docs/tasks/GAME-001/FIX-01/evidence/shared/'
 const server = createServer({ seconds: full ? 90 : 3 })
 const channel = process.env.CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium')
 const browser = await chromium.launch({ channel, headless: true })

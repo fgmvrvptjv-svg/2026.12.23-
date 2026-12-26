@@ -1,4 +1,4 @@
-// 同一地址、同一份临时浏览器资料，依次安装 v2、派单时的 v3 和当前的 v4。
+// 同一地址和浏览器资料，依次安装 v2、v3、派单快照 v4 和当前的 v5。
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { once } from 'node:events'
@@ -8,7 +8,7 @@ import { basename, dirname, extname, join, resolve } from 'node:path'
 import { chromium } from 'playwright'
 import { createServer as createGameServer } from '../server.js'
 
-const evidence = 'docs/tasks/GAME-001/PRANK-01/evidence'
+const evidence = 'docs/tasks/GAME-001/FIX-01/evidence/shared'
 const channel = process.env.CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chromium')
 const types = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.js': 'text/javascript' }
 const git = (...args) => execFileSync('git', args, { windowsHide: true })
@@ -22,9 +22,14 @@ function archived(id, commit) {
 
 const v2 = archived('v2', '035cdcda50e116d03e475fb30fce007d37117fb9')
 const v3 = archived('v3', 'af864390ea923aab3b5a9a3f371da4682ddb6c4d')
-const v4 = { id: 'v4', files: new Map() }
+const v4 = archived('v4', '3327f5f98b0515781928715c7ca8baf1b1b392a1')
+const v5 = { id: 'v5', files: new Map() }
+const hasEight = build => build === v4 || build === v5
 for (const file of await readdir('public', { withFileTypes: true })) {
-  if (file.isFile()) v4.files.set('/' + file.name, await readFile(join('public', file.name)))
+  if (file.isFile()) v5.files.set('/' + file.name, await readFile(join('public', file.name)))
+}
+for (const name of ['/art.js','/prank.js','/prank-motion.js','/sw.js']) {
+  assert.notEqual(v5.files.get(name).toString().replaceAll('\r',''),v4.files.get(name).toString().replaceAll('\r',''),name)
 }
 for (const path of ['/hero.svg', '/art.js']) {
   assert.ok(!v3.files.get(path).equals(v2.files.get(path)), path + ' 应与 v2 不同')
@@ -96,7 +101,7 @@ async function open(build, online) {
   await page.locator('#home img[src="/hero.svg"]').evaluate(img => img.decode())
   assert.deepEqual(await page.evaluate(() => caches.keys()), ['roof-game-' + build.id])
   if (build !== v2) assert.equal(await page.locator('link[rel=icon]').getAttribute('href'), '/icon.svg')
-  assert.equal(await page.locator('#joke button[id^=trick]').count(), build === v4 ? 8 : 2)
+  assert.equal(await page.locator('#joke button[id^=trick]').count(), hasEight(build) ? 8 : 2)
   await verifyFiles(page, build)
   return page
 }
@@ -110,7 +115,7 @@ const eight = [
 async function prank(page, build) {
   await page.click('#prank')
   const images = []
-  for (const [id, action, when] of build === v4 ? eight : original) {
+  for (const [id, action, when] of hasEight(build) ? eight : original) {
     const button = page.locator('#trick' + id)
     const before = await page.locator('#show').screenshot()
     await button.click()
@@ -118,11 +123,11 @@ async function prank(page, build) {
     await motion.waitFor()
     await page.waitForTimeout(when)
     assert.ok(await motion.isVisible())
-    if (build === v4) assert.equal(await button.getAttribute('aria-pressed'), 'true')
+    if (hasEight(build)) assert.equal(await button.getAttribute('aria-pressed'), 'true')
     assert.ok(!before.equals(await motion.screenshot()), action + ' 画布没有变化')
     images.push(await page.locator('#joke').screenshot())
     await page.locator('#show[data-trick=idle]').waitFor()
-    if (build === v4) assert.equal(await button.getAttribute('aria-pressed'), 'false')
+    if (hasEight(build)) assert.equal(await button.getAttribute('aria-pressed'), 'false')
     console.log(build.id + ' 离线出招并回到待机', await button.textContent())
   }
   assert.equal(new Set(images.map(img => img.toString('base64'))).size, images.length)
@@ -147,7 +152,7 @@ async function battle(page, build) {
   await page.locator('#timer').filter({ hasText: '1:28' }).waitFor()
   assert.equal(await page.locator('#scores span').count(), 8)
   await save(page, build.id + '-battle')
-  if (build === v4) {
+  if (hasEight(build)) {
     await page.locator('#result').waitFor({ timeout: 135000 })
     const rows = await page.locator('#result .rank-row').allTextContents()
     assert.equal(rows.length, 8)
@@ -155,14 +160,14 @@ async function battle(page, build) {
     assert.ok(scores.some(n => n > 0))
     rows.forEach((text, i) => assert.equal(Number(text.match(/第\s*(\d+)/)[1]),
       1 + scores.filter(n => n > scores[i]).length))
-    await save(page, 'v4-result')
+    await save(page, build.id+'-result')
     await page.keyboard.up('j')
     await page.click('#again')
     await page.locator('#timer').filter({ hasText: '1:30' }).waitFor()
     const reset = await page.locator('#scores span').allTextContents()
     assert.equal(reset.length, 8)
     assert.ok(reset.every(text => /0\D*$/.test(text)))
-    console.log('v4 离线 7 名电脑对局结算、排名及重开通过，得分', scores)
+    console.log(build.id,'离线 7 名电脑对局结算、排名及重开通过，得分', scores)
   } else await page.keyboard.up('j')
   await page.click('#backBtn')
 }
@@ -174,7 +179,7 @@ async function listen(host) {
 }
 
 async function upgrade(previous, next, page) {
-  const second = previous === v3 ? await open(v3, true) : null
+  const second = previous !== v2 ? await open(previous, true) : null
   release = next
   await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update() })
   // 浏览器异步通知各标签页。读取当前注册，等两页都观察到新版在等待。
@@ -215,7 +220,7 @@ async function reconnect(page) {
   await page.click('#create')
   const code = page.locator('#roomCode').filter({ hasText: /^\d{6}$/ })
   await code.waitFor()
-  const guest = await open(v4, true)
+  const guest = await open(v5, true)
   await guest.click('#online')
   await guest.fill('#code', await code.textContent())
   await guest.click('#join')
@@ -243,7 +248,14 @@ try {
   const arena = await open(v4, false)
   await Promise.all([prank(page, v4), battle(arena, v4)])
   await arena.close()
-  await reconnect(page)
+  await listen(server)
+  await context.setOffline(false)
+  await page.waitForFunction(() => navigator.onLine)
+  const final = await upgrade(v4, v5, page)
+  const battlePage = await open(v5, false)
+  await Promise.all([prank(final, v5), battle(battlePage, v5)])
+  await battlePage.close()
+  await reconnect(final)
   if (errors.length) throw errors[0]
 } finally {
   await context?.close()

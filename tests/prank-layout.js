@@ -5,7 +5,7 @@ import { mkdir } from 'node:fs/promises'
 import { chromium, webkit } from 'playwright'
 import { createServer } from '../server.js'
 
-const dir = 'docs/tasks/GAME-001/PRANK-01/evidence/'
+const dir = 'docs/tasks/GAME-001/FIX-01/evidence/shared/'
 const moves = ['mask','spray','rapid','skid','meteor','plunger','balloon','jetkick']
 const server = createServer()
 const phones = [[568,320],[320,568],[844,390],[390,844]]

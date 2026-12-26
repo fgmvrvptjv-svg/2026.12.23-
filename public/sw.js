@@ -1,5 +1,5 @@
 // 资源改动时更新版本。完整写入后才允许这版接管页面。
-const version = 'roof-game-v4';
+const version = 'roof-game-v5';
 const assets = ['/', '/style.css', '/hero.svg', '/icon.svg', '/hero.js', '/city.svg', '/main.js', '/game.js',
   '/art.js', '/ooze.js', '/prank.js', '/prank-mud.js', '/prank-motion.js', '/audio.js', '/controls.js'];
 
