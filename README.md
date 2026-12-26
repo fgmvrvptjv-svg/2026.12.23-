@@ -1,10 +1,10 @@
 # 大便超人 · 屋顶乱斗
 
-打开中文网页就能玩。给布偶起名试两种恶搞招式，和 1～7 名电脑乱斗，或邀请好友组一个 2～8 人的房间。无需账号。游戏使用原创 SVG、Canvas 动画、系统中文字体和本地合成的短音效。
+打开中文网页就能玩。给布偶起名试八招，和 1～7 名电脑乱斗，或邀请好友组一个 2～8 人的房间。无需账号。游戏使用 SVG、Canvas 动画、系统中文字体和本地合成的短音效。
 
-[原执行单](docs/tasks/GAME-001/TASK.md) · [人物改版与最新测试](docs/tasks/GAME-001/ART-01/RESULT.md) · [整改 01～04](docs/tasks/GAME-001/REVIEW-01/RESULT.md) · [第一轮历史记录](docs/tasks/GAME-001/RESULT.md)
+[八招对照与最新测试](docs/tasks/GAME-001/PRANK-01/RESULT.md) · [原执行单](docs/tasks/GAME-001/TASK.md) · [人物改版](docs/tasks/GAME-001/ART-01/RESULT.md) · [整改 01～04](docs/tasks/GAME-001/REVIEW-01/RESULT.md) · [第一轮历史记录](docs/tasks/GAME-001/RESULT.md)
 
-![红衣长身人物与主菜单](docs/tasks/GAME-001/ART-01/evidence/home.png)
+![红衣长身人物与主菜单](docs/tasks/GAME-001/PRANK-01/evidence/home.png)
 
 [参考稿与两种游戏姿势](docs/tasks/GAME-001/ART-01/evidence/poses.png) · [首页改版前后](docs/tasks/GAME-001/ART-01/evidence/before-after.png) · [动作慢放](docs/tasks/GAME-001/ART-01/evidence/motion.gif)
 
@@ -29,7 +29,9 @@ npm.cmd start
 
 ## 玩法
 
-- **单机恶搞**　填昵称并点“起名”。用飞天马桶塞拔掉布偶的头套，或看它吞掉气球漏气乱飞。可以随时换招，无倒计时。昵称仅存当前浏览器，重置会清除昵称和动作。
+- **单机恶搞**　填昵称并点“起名”。横屏和竖屏都能直接点选八招，再点同一招可重放。污渍会累积，点“冲洗”保留昵称，点“重置”清掉昵称和污渍。回主页会结束演出。昵称仅存当前浏览器。
+  - 爆浆糊脸、屁屁五连喷、粑粑机枪、喷射飞踢各有不同的发射位置和节奏。恶搞机枪为 12 发，乱斗连发仍为 5 发。
+  - 踩屎起飞、巨屎压顶、飞天马桶塞、屁屁气球可随时切换。试试先把布偶糊一脸，再用马桶塞把头套拔起来。
 - **单机乱斗**　选择电脑人数，点“开始乱斗”。一局 90 秒，击倒得 1 分。倒地 2.2 秒后满血复活，短暂受保护。同分并列，结算点“再来一局”。
 - **好友联机**　房主点“创建房间”，把六位房号和游戏网址告诉好友。好友在同一服务输入房号，满 2 人后房主即可开始。每人一个独立浏览器页面，最多 8 人，全程没有电脑补位。比赛中停止加入，结算后可用原房号补人。别人退出时你的成绩仍保留，可以主动回到房间，或由房主再开。
 - 左上角返回，右上角静音。联机返回会离开房间。房主离开后由下一位接手，至少 2 人继续对战，只剩 1 人时回到原房间等待。断网后请检查连接再进房，当前版本不保留断线席位。
@@ -65,12 +67,12 @@ npm.cmd start
 1. 在浏览器正常窗口联网打开网页。开发电脑可使用上面的回环地址。手机通过普通 HTTP 局域网地址能测试在线玩法，**准备离线包需手机信任的 HTTPS 测试地址**。若已有内网 HTTPS 反向代理，将站点根目录转发到游戏服务，并为 `/ws` 开启 WebSocket 转发。应使用证书受信任且名称匹配的地址。
 2. 等左上角显示“离线可玩”。这时 Service Worker 已经接管页面，并检查了单机资源清单。保存此网址。关闭开发服务，关页断网，再用同一浏览器、同一配置打开完全相同的网址，即可玩两个单机模式。
 3. 清理网站数据、切换浏览器、域名或端口、系统回收缓存，都可能需要重新准备。离线时联机入口会提示联网，恢复网络和服务后重试。开发时修改前端资源需同步更新 `public/sw.js` 的版本和资源清单，或清除测试站点数据后重新加载。
-4. 从旧版升级时，联网打开一次，让浏览器有时间检查并下载更新。关掉该站点的所有旧标签页，再联网打开。确认看到红衣持管人物和“离线可玩”后再断网。这样不会在对战中强行刷新。
-5. 目标是现代桌面浏览器、iPhone Safari、安卓 Chrome。微信内若遇静音、触控或缓存限制，点右上角“…”选择“在浏览器中打开”，也可复制链接到系统浏览器。不同浏览器不共用离线包。实测环境与未验证项见[验收记录](docs/tasks/GAME-001/ART-01/RESULT.md)。
+4. 从旧版升级时，联网打开一次，让浏览器有时间检查并下载更新。关掉该站点的所有旧标签页，再联网打开。看到单机恶搞旁的“8 招”和“离线可玩”说明已切到新版。这样不会在对战中强行刷新。
+5. 目标是现代桌面浏览器、iPhone Safari、安卓 Chrome。微信内若遇静音、触控或缓存限制，点右上角“…”选择“在浏览器中打开”，也可复制链接到系统浏览器。不同浏览器不共用离线包。实测环境与未验证项见[验收记录](docs/tasks/GAME-001/PRANK-01/RESULT.md)。
 
 ## 复跑测试
 
-先执行 `npm.cmd ci`。测试各自监听临时回环端口并自行停止，不需要先开游戏。请在独立工作副本中复跑，浏览器脚本会更新同名证据图片。
+先执行 `npm.cmd ci`。测试各自监听临时回环端口并自行停止，不需要先开游戏。请在独立工作副本中逐个复跑，浏览器脚本会更新同名证据图片。八招对照会从指定 Git 提交取出原件并校验，运行游戏本身无需下载原件。
 
 ```powershell
 npm.cmd test
@@ -79,6 +81,9 @@ npm.cmd run test:online
 npm.cmd run test:controls
 npm.cmd run test:review -- --full
 npm.cmd run test:upgrade
+git fetch origin collaboration/game-001-prank-01
+npm.cmd run test:prank
+npm.cmd run test:prank-battle
 ```
 
 前三个浏览器脚本默认用 Windows Edge，其他系统可以设置 `CHANNEL` 指定已安装的 Chromium 系浏览器通道。浏览器验收包含真实 90 秒对局，请等到输出结算。另有两组跨引擎及触屏模拟补测，需先下载 Playwright 的测试引擎。
@@ -88,10 +93,11 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.tmp\pw"
 node node_modules/playwright/cli.js install --only-shell webkit chromium
 npm.cmd run test:engines
 npm.cmd run test:layout
-node tests/mobile-offline.js
+npm.cmd run test:mobile-offline
+npm.cmd run test:prank-layout
 ```
 
-另可运行下列命令，从指定提交读取人物参考图，生成对照、定格和动作演示。升级测试和对照图需要保留 Git 历史。参考图只用于开发验收，游戏资源已随仓库提供。修改人物轮廓后可用 `node tools/hero-svg.js` 从同一份站姿更新首页和图标。
+另可运行下列命令，从指定提交读取人物参考图，将人物专项对照、定格和动作演示生成到 `.tmp/prank/art/`。升级测试和对照图需要保留 Git 历史。参考图只用于开发验收，游戏资源已随仓库提供。修改人物轮廓后可用 `node tools/hero-svg.js` 从同一份站姿更新首页和图标。
 
 ```powershell
 git fetch origin collaboration/game-001-art
