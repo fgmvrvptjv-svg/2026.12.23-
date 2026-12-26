@@ -42,7 +42,10 @@ function monitor(trace) {
     if (msg.type !== 'state') return
     const s = msg.state
     if (m.final) {
-      if (!s.done) m.restart ??= s
+      if (!s.done && !m.restart) {
+        if (!m.requested) errors.push(Error('未要求重开就收到新对局'))
+        m.restart = s
+      }
       return
     }
     m.first ??= s
@@ -204,8 +207,11 @@ async function play(pc, mobile, record) {
   await until(()=>[record.pc,record.mobile].every(t=>t.players.every(p=>p.shot && p.land)),'两端首次投掷及落地')
   for (const t of [record.pc,record.mobile]) {
     assert.ok(t.input.jump && t.input.fire,'未观察到真实起跳或投掷输入')
-    for (const p of t.players) {
+    for (const [i,p] of t.players.entries()) {
       assert.ok(!p.shot.grounded && p.jump.frame<=p.shot.frame && p.shot.frame<p.land.frame,'首次出手不在空中')
+      assert.ok(Number.isFinite(p.shot.vx) && Number.isFinite(p.shot.vy),'首次出手缺少对应弹丸')
+      const dir = i===0 ? 1 : -1
+      assert.deepEqual([p.shot.dir,Math.sign(p.shot.vx)],[dir,dir],'首次出手方向或球速错误')
     }
   }
   const actions = t => t.players.map(p=>[p.jump.frame,p.shot.frame,p.land.frame,p.shot.dir,p.shot.vx,p.shot.vy])
@@ -260,8 +266,12 @@ async function verifyResults({ m, page }) {
 }
 
 function checkRestart(clients) {
+  const identities = s => s.players.map(p=>[p.id,p.name,p.bot])
   for (const m of clients) {
+    assert.equal(m.restart.frame, 0)
     assert.equal(m.restart.time, 90)
+    assert.deepEqual(identities(m.restart),identities(m.final))
+    assert.deepEqual(m.restart,clients[0].restart)
     assert.equal(m.restart.shots.length, 0)
     assert.equal(m.restart.players.length, clients.length)
     for (const p of m.restart.players)
@@ -294,7 +304,9 @@ async function run(url, pair, record) {
   record.eight = compare(eight)
   record.pair = compare(pair.map(p => p.m))
   await Promise.all(pair.map(verifyResults))
+  for (const m of eight) m.requested = true
   sockets[0].send(JSON.stringify({type:'start'}))
+  for (const {m} of pair) m.requested = true
   await pc.page.click('#again')
   await until(() => pair.every(({ m }) => m.restart) && eight.every(m=>m.restart), '双人及八人重开')
   checkRestart(pair.map(p=>p.m))
