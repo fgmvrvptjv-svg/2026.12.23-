@@ -9,10 +9,12 @@ import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 import { createServer } from '../server.js'
 import { tricks, hanging, airborneLocation } from '../public/prank-motion.js'
+import { boundaries } from './prank-boundary.js'
 
 const ref = 'b09f01303993f2f062758447bd1e7520e7219e32'
 const path = 'docs/tasks/GAME-001/PRANK-01/'
-const evidence = path + 'evidence/'
+const evidence = path + 'FIX-01/evidence/'
+const gallery = '.tmp/prank/'
 const original = execFileSync('git',['show',ref+':'+path+'reference/index.html'])
 const sha = createHash('sha256').update(original).digest('hex')
 assert.equal(original.length,139276)
@@ -115,14 +117,18 @@ const server=createServer()
 const channel=process.env.CHANNEL || (process.platform==='win32'?'msedge':'chromium')
 const browser=await chromium.launch({channel})
 const errors=[]
-async function open(url,inspect=false) {
+async function open(url,inspect=false,before=false) {
   const page=await browser.newPage({viewport:{width:1366,height:850},serviceWorkers:'block'})
   page.on('pageerror',error=>errors.push(error))
   await page.addInitScript(installClock)
-  // 仅压力测试页读取闭包内的数量。画面对照与离线测试使用原样脚本。
-  if(inspect) await page.route('**/prank.js',async route=>{
+  // 只在边界和压力测试页读取数量、监听限流前的音效请求。原件对照走未经改动的资源。
+  if(inspect) await page.route('**/*.js',async route=>{
+    const file=new URL(route.request().url()).pathname
     const response=await route.fetch()
-    await route.fulfill({response,body:await response.text()+'\nwindow.readMud=()=>mud.counts()'})
+    let body=before?execFileSync('git',['show','3327f5f98b0515781928715c7ca8baf1b1b392a1:public'+file],{encoding:'utf8'}):await response.text()
+    if(file==='/prank.js') body+='\nwindow.readMud=()=>mud.counts()'
+    if(file==='/audio.js') body=body.replace('function sound(type) {','$&\nwindow.hitSounds?.push(type)')
+    await route.fulfill({response,body})
   })
   await page.goto(url)
   await page.click('#prank')
@@ -200,7 +206,7 @@ async function compare(page, title, name, still, left, right) {
     for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384))
     return {gif:btoa(s),sample}
   },{pairs,title,still,url:'data:text/javascript;base64,'+encoder.toString('base64')})
-  await writeFile(evidence+name+'.gif',Buffer.from(result.gif,'base64'))
+  await writeFile(gallery+name+'.gif',Buffer.from(result.gif,'base64'))
   return result.sample
 }
 
@@ -302,25 +308,41 @@ try {
   await once(server,'listening')
   const url='http://127.0.0.1:'+server.address().port
   console.log(channel,browser.version())
+  for(const old of [true,false]) {
+    if(!old && process.argv.includes('--before')) break
+    const probe=await open(url,true,old)
+    await boundaries(probe,hits,evidence,old)
+    await probe.close()
+  }
+  if(!process.argv.includes('--before')) {
+    const fractional=await open(url,true)
+    await boundaries(fractional,hits,evidence,false,true)
+    await fractional.close()
+  }
+  if(!process.argv.includes('--before') && !process.argv.includes('--boundary')) {
   const reference=await open(pathToFileURL(html).href)
   const game=await open(url)
-  const stills=[], records=[]
+  const stills=[], records=[], sampled=[]
   for(const [name,title,duration,still] of episodes) {
     const left=await capture(reference,name,duration,still)
     const right=await capture(game,name,duration,still)
     const shots=checkShots(name,right)
     const diffs=left.filter((f,i)=>f.hash!==right[i].hash).map(f=>f.ms)
+    sampled.push(...left.map(({ms,hash},i)=>({name,ms,original:hash,game:right[i].hash})))
     console.log(title, left.length,'对画布，像素不一致',diffs.length,'回位',duration,'ms')
     if(diffs.length) {
       for(const [i,set] of [left,right].entries()) await writeFile('.tmp/prank/diff-'+i+'.png',
         Buffer.from(set.find(f=>f.ms===diffs[0]).image.split(',')[1],'base64'))
-      assert.deepEqual(diffs,[])
+      console.log(name,'不同帧（毫秒）',diffs)
     }
     records.push({name,title,duration,shots,framesCompared:left.length,
       gifFrames:left.filter(f=>f.ms%80===0).length,diffs})
     stills.push(await compare(game,title,name,still,left,right))
   }
+  assert.equal(sampled.length,540)
+  await writeFile(evidence+'frames.json',JSON.stringify(sampled,null,2)+'\n')
   await writeFile(evidence+'shots.json',JSON.stringify(records,null,2)+'\n')
+  assert.deepEqual(sampled.filter(row=>row.original!==row.game),[])
   const chart=await game.evaluate(async stills=>{
     const el=document.createElement('canvas')
     el.width=882;el.height=262*stills.length
@@ -334,6 +356,7 @@ try {
   },stills)
   await writeFile(evidence+'compare.png',Buffer.from(chart.split(',')[1],'base64'))
   await stress(await open(url,true))
+  }
   assert.deepEqual(errors,[])
 } finally {
   await browser.close()

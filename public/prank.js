@@ -3,7 +3,7 @@ import { sound } from './audio.js'
 import { pile, goo, blast, stink, drip, dot } from './ooze.js'
 import { createMud, darkMud, noiseOf } from './prank-mud.js'
 import {
-  cues, tricks, modes, hanging, airborneLocation, rapidFire, ramp, pulse, smooth, windowed, wobble
+  cues, tricks, modes, hanging, airborneLocation, ramp, pulse, smooth, windowed, wobble
 } from './prank-motion.js'
 
 const show = document.querySelector('#show')
@@ -42,7 +42,7 @@ function act(trick) {
   show.dataset.trick = trick
   start = performance.now()
   mud.begin(trick,start/1000)
-  last = 0
+  last = start
 }
 
 for(const key of actionKeys) key.onclick=()=>act(key.dataset.act)
@@ -451,8 +451,8 @@ function jetPose(kick,time){
 
 function drawHanging(name,t){
   const {x,y,twist,raised,wave,jolt}=hanging(name,t)
-  const {shots,flight}=tricks[name]
-  const first=shots[0]+flight, end=shots.at(-1)+flight
+  const {events}=tricks[name]
+  const first=events[0].hit, end=events.at(-1).hit
   const taut=windowed(t,0,.18,end+1.9,end+2.19)
   oval(x,429,115-raised*39,16-raised*6,'#73341441',0)
   if(taut){
@@ -471,7 +471,6 @@ function drawHanging(name,t){
 }
 // 主团有厚度，黏丝拉断后才留下独立的小颗粒。
 function lob(p,point,size,seed,heavy=false){
-  if(p<0||p>=1)return
   const [x,y]=point(p),[x1,y1]=point(Math.max(0,p-.016))
   const r=size*(.18+.82*smooth(p,0,.14)),a=Math.atan2(y-y1,x-x1)
   const tail=new Path2D()
@@ -533,9 +532,9 @@ function jetHero(t){
     })
   }
 }
-function barrage(name,t){
-  const {shots,flight,paths}=tricks[name]
-  const end=shots.at(-1)+flight
+function barrage(name,t,now){
+  const {shots,flightMs,paths}=tricks[name]
+  const end=paths.at(-1).hit
   const recoil=shots.reduce((sum,q)=>sum+pulse(t,q,q+(name==='rapid'?.139:.236)),0)
   if(name==='spray'){
     const bend=windowed(t,.11,.58,2.15,2.62)
@@ -545,19 +544,24 @@ function barrage(name,t){
   else prankHero(t,shots,{shift:-8*recoil,squat:pulse(t,.01,.39),tilt:-.022*recoil})
 
   // 即便浏览器掉帧，也补齐本招已经发生的命中，不重复增加污渍。
-  for(const [i,{time,tx,ty,mark}] of paths.entries()) {
-    const age=t-time-flight
-    if(age>=0) splatAt(age,tx,ty,mark[2]*2.04,i,mark)
+  let hits=0
+  for(const [i,{hitMs,tx,ty,mark}] of paths.entries()) {
+    const impact = start + hitMs
+    if(now < impact) break
+    hits++
+    splatAt((now-impact)/1000,tx,ty,mark[2]*2.04,i,mark)
   }
   drawHanging(name,t)
-  shots.forEach((q,i)=>{
-    const life=t-q,p=life/flight,finisher=i===shots.length-1
-    if(life<0||p>1.38)return
-    const {tx,ty,point}=paths[i]
+  paths.forEach(({time,hitMs,tx,ty,point},i)=>{
+    if(t < time) return
+    const finisher=i===paths.length-1
     const size=finisher?89:name==='rapid'?39:name==='spray'?67:63
-    lob(p,point,size,i,finisher||name==='spray')
-    if(p>=1&&p<1.31){
-      const z=(p-1)/.31
+    if(i >= hits){
+      lob((t-time)/(flightMs/1000),point,size,i,finisher||name==='spray')
+      return
+    }
+    const z=(now-(start+hitMs))/(flightMs*.31)
+    if(z<1){
       at(tx,ty,0,()=>{
         c.globalAlpha=1-z
         for(let j=0;j<9;j++)at(0,0,j*.698+i,()=>{
@@ -567,7 +571,6 @@ function barrage(name,t){
       })
     }
   })
-  const hits=shots.filter(q=>t>=q+flight).length
   if(hits&&t<end+.47)label(hits+' 连击！',name==='jetkick'?147:467,name==='jetkick'?133:78,'#ffe558')
   else if(t>end+.47&&t<end+1.72)
     label(({rapid:'说好点到为止呢？',spray:'说好只喷一下的！',jetkick:'这也能飞？！'})[name],475,105,'#fff48e')
@@ -666,8 +669,8 @@ function meteor(t){
   if(a>.25&&a<1.06)label('轰隆！！',474,134,'#ffb763')
   if(a>1.71&&a<2.75){paintFly(771,161,t,2);stink(c,797,121,106,t);label('加冕了……',491,122,'#fff49a')}
 }
-function grossScene(trick,t){
-  const hit={mask:1.02,spray:2.15,skid:2.49,meteor:1.87,rapid:rapidFire.at(-1)+.3,jetkick:3.34}[trick]
+function grossScene(trick,t,now){
+  const hit=tricks[trick]?.events.at(-1).hit ?? {mask:1.02,skid:2.49,meteor:1.87}[trick]
   const power=reduceMotion?0:wobble(t-hit,68)*(trick==='meteor'?14:6)
   c.save()
   if(!reduceMotion&&t>=hit&&t<hit+.52){
@@ -676,7 +679,7 @@ function grossScene(trick,t){
   }
   roof()
   oval(225,428,85,13,'#913d502f',0)
-  if(tricks[trick])barrage(trick,t)
+  if(tricks[trick])barrage(trick,t,now)
   else ({mask:massiveMask,skid:banana,meteor})[trick](t)
   looseMud()
   c.restore()
@@ -684,19 +687,23 @@ function grossScene(trick,t){
 
 
 function draw(now) {
-  const t = Math.max(0, (now - start) / 1000)
   const trick = show.dataset.trick
+  // 小数起点下，2048.2 - 438.2 会稍小于 1610。直接比较绝对时间，
+  // 正点也将布偶姿势锁定在同一事件，其他帧保持原有的连续插值。
+  const exact = tricks[trick]?.events.find(e => now === start + e.hitMs)
+  const t = exact?.hit ?? Math.max(0, now - start) / 1000
   const stainClock=now/1000
   mud.setTime(stainClock)
   const a = trick === 'plunger' ? t : 0
   const b = trick === 'balloon' ? t : 0
   for (const [when, effect] of cues[trick]) {
-    if (last < when && t >= when && t - when < .2) sound(effect)
+    const atMs = start + when
+    if (last < atMs && now >= atMs && now - atMs < 200) sound(effect)
   }
-  last = t
+  last = now
   c.lineJoin = c.lineCap = 'round'
   if(modes[trick]){
-    grossScene(trick,t)
+    grossScene(trick,t,now)
     if(t>=modes[trick])act('idle')
     frame=requestAnimationFrame(draw)
     return
