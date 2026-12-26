@@ -1,0 +1,2558 @@
+{
+  "rows": [
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 1,
+      "ms": 1070,
+      "offset": -1,
+      "combo": 0,
+      "balls": [
+        [
+          793.8292846679688,
+          318.5705261230469
+        ],
+        [
+          506.811767578125,
+          225.5814971923828
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 0,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 1,
+      "ms": 1070,
+      "offset": -0.05,
+      "combo": 0,
+      "balls": [
+        [
+          794.9414672851562,
+          318.978515625
+        ],
+        [
+          508.1227111816406,
+          225.3297119140625
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 0,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 1,
+      "ms": 1070,
+      "offset": 0,
+      "combo": 1,
+      "balls": [
+        [
+          508.19171142578125,
+          225.31651306152344
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        795,
+        319
+      ],
+      "marks": 1,
+      "sounds": [
+        "splat"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 1,
+      "ms": 1070,
+      "offset": 0.05,
+      "combo": 1,
+      "balls": [
+        [
+          508.2607116699219,
+          225.30331420898438
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        795,
+        319
+      ],
+      "marks": 1,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 1,
+      "ms": 1070,
+      "offset": 1,
+      "combo": 1,
+      "balls": [
+        [
+          509.5716552734375,
+          225.05374145507812
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        795,
+        319
+      ],
+      "marks": 1,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 2,
+      "ms": 1340,
+      "offset": -1,
+      "combo": 1,
+      "balls": [
+        [
+          879.3958129882812,
+          234.1194305419922
+        ],
+        [
+          471.6802673339844,
+          219.5387420654297
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 1,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 2,
+      "ms": 1340,
+      "offset": -0.05,
+      "combo": 1,
+      "balls": [
+        [
+          880.7067260742188,
+          234.33126831054688
+        ],
+        [
+          472.7510986328125,
+          219.2456512451172
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 1,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 2,
+      "ms": 1340,
+      "offset": 0,
+      "combo": 2,
+      "balls": [
+        [
+          472.8074645996094,
+          219.2302703857422
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        880.7757568359375,
+        234.34242248535156
+      ],
+      "marks": 2,
+      "sounds": [
+        "splat"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 2,
+      "ms": 1340,
+      "offset": 0.05,
+      "combo": 2,
+      "balls": [
+        [
+          472.86383056640625,
+          219.21490478515625
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        880.7757568359375,
+        234.34242248535156
+      ],
+      "marks": 2,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 2,
+      "ms": 1340,
+      "offset": 1,
+      "combo": 2,
+      "balls": [
+        [
+          473.9346618652344,
+          218.9240264892578
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        880.7757568359375,
+        234.34242248535156
+      ],
+      "marks": 2,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 3,
+      "ms": 1610,
+      "offset": -1,
+      "combo": 2,
+      "balls": [
+        [
+          776.0232543945312,
+          216.33892822265625
+        ],
+        [
+          485.48126220703125,
+          212.2876739501953
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 2,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 3,
+      "ms": 1610,
+      "offset": -0.05,
+      "combo": 2,
+      "balls": [
+        [
+          777.0940551757812,
+          216.5094757080078
+        ],
+        [
+          486.64642333984375,
+          211.9450225830078
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 2,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 3,
+      "ms": 1610,
+      "offset": 0,
+      "combo": 3,
+      "balls": [
+        [
+          777.1504516601562,
+          216.51846313476562
+        ],
+        [
+          486.7077331542969,
+          211.9270477294922
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 2,
+      "sounds": [
+        "splat"
+      ],
+      "onDoll": true,
+      "approaching": true,
+      "failed": [
+        "sticky",
+        "blast",
+        "inFlight",
+        "projectile"
+      ]
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 3,
+      "ms": 1610,
+      "offset": 0.05,
+      "combo": 3,
+      "balls": [
+        [
+          486.7690734863281,
+          211.90907287597656
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        777.1504516601562,
+        216.51846313476562
+      ],
+      "marks": 3,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 3,
+      "ms": 1610,
+      "offset": 1,
+      "combo": 3,
+      "balls": [
+        [
+          487.9342346191406,
+          211.56863403320312
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        777.1504516601562,
+        216.51846313476562
+      ],
+      "marks": 3,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 4,
+      "ms": 1880,
+      "offset": -1,
+      "combo": 3,
+      "balls": [
+        [
+          816.6318969726562,
+          195.00306701660156
+        ],
+        [
+          484.2902526855469,
+          233.22824096679688
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 3,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 4,
+      "ms": 1880,
+      "offset": -0.05,
+      "combo": 3,
+      "balls": [
+        [
+          817.7970581054688,
+          195.12405395507812
+        ],
+        [
+          485.447265625,
+          233.02871704101562
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 3,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 4,
+      "ms": 1880,
+      "offset": 0,
+      "combo": 3,
+      "balls": [
+        [
+          817.8583984375,
+          195.1304168701172
+        ],
+        [
+          485.5081787109375,
+          233.0182647705078
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 3,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": [
+        "combo",
+        "sticky",
+        "blast",
+        "inFlight",
+        "projectile",
+        "sound"
+      ]
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 4,
+      "ms": 1880,
+      "offset": 0.05,
+      "combo": 4,
+      "balls": [
+        [
+          485.5690612792969,
+          233.00782775878906
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        817.8583984375,
+        195.1304168701172
+      ],
+      "marks": 4,
+      "sounds": [
+        "splat"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": [
+        "sound"
+      ]
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 4,
+      "ms": 1880,
+      "offset": 1,
+      "combo": 4,
+      "balls": [
+        [
+          486.72607421875,
+          232.8105010986328
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        817.8583984375,
+        195.1304168701172
+      ],
+      "marks": 4,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 5,
+      "ms": 2150,
+      "offset": -1,
+      "combo": 4,
+      "balls": [
+        [
+          813.12744140625,
+          256.61956787109375
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 4,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 5,
+      "ms": 2150,
+      "offset": -0.05,
+      "combo": 4,
+      "balls": [
+        [
+          814.2844848632812,
+          256.8836669921875
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 4,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 5,
+      "ms": 2150,
+      "offset": 0,
+      "combo": 4,
+      "balls": [
+        [
+          814.3453369140625,
+          256.8975830078125
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 4,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": [
+        "combo",
+        "sticky",
+        "blast",
+        "inFlight",
+        "projectile",
+        "sound"
+      ]
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 5,
+      "ms": 2150,
+      "offset": 0.05,
+      "combo": 5,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        814.3880925429403,
+        256.88183378538815
+      ],
+      "marks": 5,
+      "sounds": [
+        "slosh"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": [
+        "sound"
+      ]
+    },
+    {
+      "name": "spray",
+      "start": 10000,
+      "shot": 5,
+      "ms": 2150,
+      "offset": 1,
+      "combo": 5,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        815.196117684929,
+        256.58425080803863
+      ],
+      "marks": 5,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 1,
+      "ms": 780,
+      "offset": -1,
+      "combo": 0,
+      "balls": [
+        [
+          782.4833374023438,
+          315.57574462890625
+        ],
+        [
+          596.8733520507812,
+          210.6392059326172
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 0,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 1,
+      "ms": 780,
+      "offset": -0.05,
+      "combo": 0,
+      "balls": [
+        [
+          783.9241943359375,
+          315.9787902832031
+        ],
+        [
+          598.5927734375,
+          210.6547088623047
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 0,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 1,
+      "ms": 780,
+      "offset": 0,
+      "combo": 1,
+      "balls": [
+        [
+          598.6832885742188,
+          210.65554809570312
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        784,
+        316
+      ],
+      "marks": 1,
+      "sounds": [
+        "hit"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 1,
+      "ms": 780,
+      "offset": 0.05,
+      "combo": 1,
+      "balls": [
+        [
+          598.7738037109375,
+          210.65638732910156
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        784,
+        316
+      ],
+      "marks": 1,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 1,
+      "ms": 780,
+      "offset": 1,
+      "combo": 1,
+      "balls": [
+        [
+          600.4932250976562,
+          210.67288208007812
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        784,
+        316
+      ],
+      "marks": 1,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 2,
+      "ms": 931,
+      "offset": -1,
+      "combo": 1,
+      "balls": [
+        [
+          870.176513671875,
+          222.2336883544922
+        ],
+        [
+          590.4025268554688,
+          195.0922393798828
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 1,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 2,
+      "ms": 931,
+      "offset": -0.05,
+      "combo": 1,
+      "balls": [
+        [
+          871.89599609375,
+          222.34014892578125
+        ],
+        [
+          592.0804443359375,
+          195.00794982910156
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 1,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 2,
+      "ms": 931,
+      "offset": 0,
+      "combo": 2,
+      "balls": [
+        [
+          592.1687622070312,
+          195.00352478027344
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        871.9864501953125,
+        222.3457489013672
+      ],
+      "marks": 2,
+      "sounds": [
+        "hit"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 2,
+      "ms": 931,
+      "offset": 0.05,
+      "combo": 2,
+      "balls": [
+        [
+          592.257080078125,
+          194.99913024902344
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        871.9864501953125,
+        222.3457489013672
+      ],
+      "marks": 2,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 2,
+      "ms": 931,
+      "offset": 1,
+      "combo": 2,
+      "balls": [
+        [
+          593.9349975585938,
+          194.9158172607422
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        871.9864501953125,
+        222.3457489013672
+      ],
+      "marks": 2,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 3,
+      "ms": 1082,
+      "offset": -1,
+      "combo": 2,
+      "balls": [
+        [
+          857.1036987304688,
+          190.82460021972656
+        ],
+        [
+          554.0693969726562,
+          223.4875946044922
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 2,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 3,
+      "ms": 1082,
+      "offset": -0.05,
+      "combo": 2,
+      "balls": [
+        [
+          858.7816162109375,
+          190.83126831054688
+        ],
+        [
+          555.5140991210938,
+          223.58555603027344
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 2,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 3,
+      "ms": 1082,
+      "offset": 0,
+      "combo": 3,
+      "balls": [
+        [
+          555.5901489257812,
+          223.5907440185547
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        858.8699340820312,
+        190.8316192626953
+      ],
+      "marks": 3,
+      "sounds": [
+        "hit"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 3,
+      "ms": 1082,
+      "offset": 0.05,
+      "combo": 3,
+      "balls": [
+        [
+          555.6661987304688,
+          223.59593200683594
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        858.8699340820312,
+        190.8316192626953
+      ],
+      "marks": 3,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 3,
+      "ms": 1082,
+      "offset": 1,
+      "combo": 3,
+      "balls": [
+        [
+          557.1109008789062,
+          223.69488525390625
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        858.8699340820312,
+        190.8316192626953
+      ],
+      "marks": 3,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 4,
+      "ms": 1233,
+      "offset": -1,
+      "combo": 3,
+      "balls": [
+        [
+          783.7009887695312,
+          248.19088745117188
+        ],
+        [
+          591.5614013671875,
+          262.3291931152344
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 3,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 4,
+      "ms": 1233,
+      "offset": -0.05,
+      "combo": 3,
+      "balls": [
+        [
+          785.1456909179688,
+          248.37982177734375
+        ],
+        [
+          593.2467651367188,
+          262.6764831542969
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 3,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 4,
+      "ms": 1233,
+      "offset": 0,
+      "combo": 4,
+      "balls": [
+        [
+          593.33544921875,
+          262.6947937011719
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        785.2217407226562,
+        248.3897705078125
+      ],
+      "marks": 4,
+      "sounds": [
+        "hit"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 4,
+      "ms": 1233,
+      "offset": 0.05,
+      "combo": 4,
+      "balls": [
+        [
+          593.4241333007812,
+          262.7131042480469
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        785.2217407226562,
+        248.3897705078125
+      ],
+      "marks": 4,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 4,
+      "ms": 1233,
+      "offset": 1,
+      "combo": 4,
+      "balls": [
+        [
+          595.1094970703125,
+          263.0613708496094
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        785.2217407226562,
+        248.3897705078125
+      ],
+      "marks": 4,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 5,
+      "ms": 1384,
+      "offset": -1,
+      "combo": 4,
+      "balls": [
+        [
+          859.4449462890625,
+          326.6614074707031
+        ],
+        [
+          558.5358276367188,
+          196.04110717773438
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 4,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 5,
+      "ms": 1384,
+      "offset": -0.05,
+      "combo": 4,
+      "balls": [
+        [
+          861.1303100585938,
+          327.09967041015625
+        ],
+        [
+          560.0091552734375,
+          195.962890625
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 4,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 5,
+      "ms": 1384,
+      "offset": 0,
+      "combo": 4,
+      "balls": [
+        [
+          861.218994140625,
+          327.12274169921875
+        ],
+        [
+          560.0867309570312,
+          195.95880126953125
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 4,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": [
+        "combo",
+        "sticky",
+        "blast",
+        "inFlight",
+        "projectile",
+        "sound"
+      ]
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 5,
+      "ms": 1384,
+      "offset": 0.05,
+      "combo": 5,
+      "balls": [
+        [
+          560.1642456054688,
+          195.9547119140625
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        861.218994140625,
+        327.12274169921875
+      ],
+      "marks": 5,
+      "sounds": [
+        "hit"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": [
+        "sound"
+      ]
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 5,
+      "ms": 1384,
+      "offset": 1,
+      "combo": 5,
+      "balls": [
+        [
+          561.6376342773438,
+          195.8774871826172
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        861.218994140625,
+        327.12274169921875
+      ],
+      "marks": 5,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 6,
+      "ms": 1535,
+      "offset": -1,
+      "combo": 5,
+      "balls": [
+        [
+          792.724365234375,
+          192.74156188964844
+        ],
+        [
+          593.584716796875,
+          233.10580444335938
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 5,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 6,
+      "ms": 1535,
+      "offset": -0.05,
+      "combo": 5,
+      "balls": [
+        [
+          794.1976928710938,
+          192.7543182373047
+        ],
+        [
+          595.2830200195312,
+          233.2655029296875
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 5,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 6,
+      "ms": 1535,
+      "offset": 0,
+      "combo": 6,
+      "balls": [
+        [
+          595.3724365234375,
+          233.27394104003906
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        794.2752685546875,
+        192.75498962402344
+      ],
+      "marks": 6,
+      "sounds": [
+        "hit"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 6,
+      "ms": 1535,
+      "offset": 0.05,
+      "combo": 6,
+      "balls": [
+        [
+          595.4617919921875,
+          233.28237915039062
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        794.2752685546875,
+        192.75498962402344
+      ],
+      "marks": 6,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 6,
+      "ms": 1535,
+      "offset": 1,
+      "combo": 6,
+      "balls": [
+        [
+          597.16015625,
+          233.4430694580078
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        794.2752685546875,
+        192.75498962402344
+      ],
+      "marks": 6,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 7,
+      "ms": 1686,
+      "offset": -1,
+      "combo": 6,
+      "balls": [
+        [
+          863.5325927734375,
+          267.62225341796875
+        ],
+        [
+          556.6644287109375,
+          232.2787628173828
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 6,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 7,
+      "ms": 1686,
+      "offset": -0.05,
+      "combo": 6,
+      "balls": [
+        [
+          865.23095703125,
+          267.8729248046875
+        ],
+        [
+          558.1257934570312,
+          232.43316650390625
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 6,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 7,
+      "ms": 1686,
+      "offset": 0,
+      "combo": 7,
+      "balls": [
+        [
+          558.2026977539062,
+          232.44131469726562
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        865.3203125,
+        267.8861389160156
+      ],
+      "marks": 7,
+      "sounds": [
+        "hit"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 7,
+      "ms": 1686,
+      "offset": 0.05,
+      "combo": 7,
+      "balls": [
+        [
+          558.2796020507812,
+          232.44947814941406
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        865.3203125,
+        267.8861389160156
+      ],
+      "marks": 7,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 7,
+      "ms": 1686,
+      "offset": 1,
+      "combo": 7,
+      "balls": [
+        [
+          559.740966796875,
+          232.6048583984375
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        865.3203125,
+        267.8861389160156
+      ],
+      "marks": 7,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 8,
+      "ms": 1837,
+      "offset": -1,
+      "combo": 7,
+      "balls": [
+        [
+          788.9436645507812,
+          265.9514465332031
+        ],
+        [
+          582.2593383789062,
+          249.71343994140625
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 7,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 8,
+      "ms": 1837,
+      "offset": -0.05,
+      "combo": 7,
+      "balls": [
+        [
+          790.4049682617188,
+          266.1968078613281
+        ],
+        [
+          583.885009765625,
+          249.97975158691406
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 7,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 8,
+      "ms": 1837,
+      "offset": 0,
+      "combo": 8,
+      "balls": [
+        [
+          583.9705810546875,
+          249.99380493164062
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        790.48193359375,
+        266.209716796875
+      ],
+      "marks": 8,
+      "sounds": [
+        "hit"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 8,
+      "ms": 1837,
+      "offset": 0.05,
+      "combo": 8,
+      "balls": [
+        [
+          584.05615234375,
+          250.00784301757812
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        790.48193359375,
+        266.209716796875
+      ],
+      "marks": 8,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 8,
+      "ms": 1837,
+      "offset": 1,
+      "combo": 8,
+      "balls": [
+        [
+          585.6817626953125,
+          250.27513122558594
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        790.48193359375,
+        266.209716796875
+      ],
+      "marks": 8,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 9,
+      "ms": 1988,
+      "offset": -1,
+      "combo": 8,
+      "balls": [
+        [
+          840.65234375,
+          301.1741943359375
+        ],
+        [
+          601.4203491210938,
+          198.34559631347656
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 8,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 9,
+      "ms": 1988,
+      "offset": -0.05,
+      "combo": 8,
+      "balls": [
+        [
+          842.2780151367188,
+          301.5314636230469
+        ],
+        [
+          603.1690063476562,
+          198.2821807861328
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 8,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 9,
+      "ms": 1988,
+      "offset": 0,
+      "combo": 9,
+      "balls": [
+        [
+          603.2610473632812,
+          198.27886962890625
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        842.363525390625,
+        301.5502624511719
+      ],
+      "marks": 9,
+      "sounds": [
+        "hit"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 9,
+      "ms": 1988,
+      "offset": 0.05,
+      "combo": 9,
+      "balls": [
+        [
+          603.3530883789062,
+          198.2755584716797
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        842.363525390625,
+        301.5502624511719
+      ],
+      "marks": 9,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 9,
+      "ms": 1988,
+      "offset": 1,
+      "combo": 9,
+      "balls": [
+        [
+          605.1016845703125,
+          198.213134765625
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        842.363525390625,
+        301.5502624511719
+      ],
+      "marks": 9,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 10,
+      "ms": 2139,
+      "offset": -1,
+      "combo": 9,
+      "balls": [
+        [
+          879.3627319335938,
+          197.3972625732422
+        ],
+        [
+          570.3633422851562,
+          214.2139129638672
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 9,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 10,
+      "ms": 2139,
+      "offset": -0.05,
+      "combo": 9,
+      "balls": [
+        [
+          881.1113891601562,
+          197.42481994628906
+        ],
+        [
+          571.9126586914062,
+          214.25234985351562
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 9,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 10,
+      "ms": 2139,
+      "offset": 0,
+      "combo": 10,
+      "balls": [
+        [
+          881.2034301757812,
+          197.42626953125
+        ],
+        [
+          571.9942016601562,
+          214.25439453125
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 9,
+      "sounds": [
+        "hit"
+      ],
+      "onDoll": true,
+      "approaching": true,
+      "failed": [
+        "sticky",
+        "blast",
+        "inFlight",
+        "projectile"
+      ]
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 10,
+      "ms": 2139,
+      "offset": 0.05,
+      "combo": 10,
+      "balls": [
+        [
+          572.0757446289062,
+          214.25645446777344
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        881.2034301757812,
+        197.42626953125
+      ],
+      "marks": 10,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 10,
+      "ms": 2139,
+      "offset": 1,
+      "combo": 10,
+      "balls": [
+        [
+          573.6250610351562,
+          214.29588317871094
+        ]
+      ],
+      "rays": 9,
+      "burst": [
+        881.2034301757812,
+        197.42626953125
+      ],
+      "marks": 10,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 11,
+      "ms": 2290,
+      "offset": -1,
+      "combo": 10,
+      "balls": [
+        [
+          816.6192626953125,
+          229.45553588867188
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 10,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 11,
+      "ms": 2290,
+      "offset": -0.05,
+      "combo": 10,
+      "balls": [
+        [
+          818.1685180664062,
+          229.58494567871094
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 10,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 11,
+      "ms": 2290,
+      "offset": 0,
+      "combo": 11,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        818.2500610351562,
+        229.59176635742188
+      ],
+      "marks": 11,
+      "sounds": [
+        "hit"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 11,
+      "ms": 2290,
+      "offset": 0.05,
+      "combo": 11,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        818.2500610351562,
+        229.59176635742188
+      ],
+      "marks": 11,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 11,
+      "ms": 2290,
+      "offset": 1,
+      "combo": 11,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        818.2500610351562,
+        229.59176635742188
+      ],
+      "marks": 11,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 12,
+      "ms": 2651,
+      "offset": -1,
+      "combo": 11,
+      "balls": [
+        [
+          802.9793090820312,
+          246.23272705078125
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 11,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 12,
+      "ms": 2651,
+      "offset": -0.05,
+      "combo": 11,
+      "balls": [
+        [
+          804.4852294921875,
+          246.41543579101562
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 11,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 12,
+      "ms": 2651,
+      "offset": 0,
+      "combo": 12,
+      "balls": [
+        [
+          804.5645141601562,
+          246.425048828125
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 11,
+      "sounds": [
+        "slosh"
+      ],
+      "onDoll": true,
+      "approaching": true,
+      "failed": [
+        "sticky",
+        "blast",
+        "inFlight",
+        "projectile"
+      ]
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 12,
+      "ms": 2651,
+      "offset": 0.05,
+      "combo": 12,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        804.6064722690207,
+        246.40844568412285
+      ],
+      "marks": 12,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "rapid",
+      "start": 12151,
+      "shot": 12,
+      "ms": 2651,
+      "offset": 1,
+      "combo": 12,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        805.3994249823372,
+        246.09472433800693
+      ],
+      "marks": 12,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 1,
+      "ms": 1340,
+      "offset": -1,
+      "combo": 0,
+      "balls": [
+        [
+          844.6821899414062,
+          235.29843139648438
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 0,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 1,
+      "ms": 1340,
+      "offset": -0.05,
+      "combo": 0,
+      "balls": [
+        [
+          846.3037109375,
+          235.82847595214844
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 0,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 1,
+      "ms": 1340,
+      "offset": 0,
+      "combo": 1,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        846.3890380859375,
+        235.85638427734375
+      ],
+      "marks": 1,
+      "sounds": [
+        "splat"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 1,
+      "ms": 1340,
+      "offset": 0.05,
+      "combo": 1,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        846.3890380859375,
+        235.85638427734375
+      ],
+      "marks": 1,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 1,
+      "ms": 1340,
+      "offset": 1,
+      "combo": 1,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        846.3890380859375,
+        235.85638427734375
+      ],
+      "marks": 1,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 2,
+      "ms": 1930,
+      "offset": -1,
+      "combo": 1,
+      "balls": [
+        [
+          754.1917114257812,
+          312.6479187011719
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 1,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 2,
+      "ms": 1930,
+      "offset": -0.05,
+      "combo": 1,
+      "balls": [
+        [
+          755.2237548828125,
+          313.4069519042969
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 1,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 2,
+      "ms": 1930,
+      "offset": 0,
+      "combo": 1,
+      "balls": [
+        [
+          755.278076171875,
+          313.4468994140625
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 1,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": [
+        "combo",
+        "sticky",
+        "blast",
+        "inFlight",
+        "projectile",
+        "sound"
+      ]
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 2,
+      "ms": 1930,
+      "offset": 0.05,
+      "combo": 2,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        755.278076171875,
+        313.4468994140625
+      ],
+      "marks": 2,
+      "sounds": [
+        "splat"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": [
+        "sound"
+      ]
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 2,
+      "ms": 1930,
+      "offset": 1,
+      "combo": 2,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        755.278076171875,
+        313.4468994140625
+      ],
+      "marks": 2,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 3,
+      "ms": 2640,
+      "offset": -1,
+      "combo": 2,
+      "balls": [
+        [
+          748.9727172851562,
+          192.9513702392578
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 2,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 3,
+      "ms": 2640,
+      "offset": -0.05,
+      "combo": 2,
+      "balls": [
+        [
+          749.5904541015625,
+          193.32711791992188
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 2,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 3,
+      "ms": 2640,
+      "offset": 0,
+      "combo": 3,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        749.6229248046875,
+        193.34689331054688
+      ],
+      "marks": 3,
+      "sounds": [
+        "splat"
+      ],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 3,
+      "ms": 2640,
+      "offset": 0.05,
+      "combo": 3,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        749.6229248046875,
+        193.34689331054688
+      ],
+      "marks": 3,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 3,
+      "ms": 2640,
+      "offset": 1,
+      "combo": 3,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        749.6229248046875,
+        193.34689331054688
+      ],
+      "marks": 3,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 4,
+      "ms": 3340,
+      "offset": -1,
+      "combo": 3,
+      "balls": [
+        [
+          785.3694458007812,
+          254.05076599121094
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 3,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 4,
+      "ms": 3340,
+      "offset": -0.05,
+      "combo": 3,
+      "balls": [
+        [
+          786.0137329101562,
+          254.59605407714844
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 3,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": true,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 4,
+      "ms": 3340,
+      "offset": 0,
+      "combo": 4,
+      "balls": [
+        [
+          786.0476684570312,
+          254.624755859375
+        ]
+      ],
+      "rays": 0,
+      "burst": null,
+      "marks": 3,
+      "sounds": [
+        "slosh"
+      ],
+      "onDoll": true,
+      "approaching": true,
+      "failed": [
+        "sticky",
+        "blast",
+        "inFlight",
+        "projectile"
+      ]
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 4,
+      "ms": 3340,
+      "offset": 0.05,
+      "combo": 4,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        786.0881167179614,
+        254.60882131254766
+      ],
+      "marks": 4,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    },
+    {
+      "name": "jetkick",
+      "start": 14803,
+      "shot": 4,
+      "ms": 3340,
+      "offset": 1,
+      "combo": 4,
+      "balls": [],
+      "rays": 9,
+      "burst": [
+        786.8525346297465,
+        254.30773586654686
+      ],
+      "marks": 4,
+      "sounds": [],
+      "onDoll": true,
+      "approaching": false,
+      "failed": []
+    }
+  ],
+  "skips": [
+    [
+      479,
+      0,
+      0,
+      []
+    ],
+    [
+      2000,
+      9,
+      9,
+      [
+        "hit",
+        "hit"
+      ]
+    ],
+    [
+      2000,
+      9,
+      9,
+      []
+    ],
+    [
+      2700,
+      12,
+      12,
+      [
+        "slosh"
+      ]
+    ],
+    [
+      2710,
+      12,
+      12,
+      []
+    ]
+  ],
+  "replay": 0,
+  "switched": [
+    0,
+    0,
+    []
+  ]
+}

@@ -1,0 +1,292 @@
+Windows 10.0.26200 · Node.js 26.15.1 · Playwright 1.66.1
+本机回环服务。计时含 npm 和浏览器启动、运行、退出，部分命令并行执行。仅移除终端颜色、本地绝对路径和行尾空白。重复的命令按完成先后保留。
+
+===== npm.cmd run test:prank -- --before | exit 0 | 58369 ms =====
+> poop-heroes@0.1.0 test:prank
+> node tests/prank.js --before
+
+试玩原件 b09f01303993f2f062758447bd1e7520e7219e32 139276 2cc2a7c973650885dc37d2f3e1bc4adedd891e94a193b7bd03f9c7fb8daaed8d
+msedge 131.0.2903.70
+before 105 次采样，未达标 12 [["spray",3,1610,0,["sticky","blast","inFlight","projectile"]],["spray",4,1880,0,["combo","sticky","blast","inFlight","projectile","sound"]],["spray",4,1880,0.05,["sound"]],["spray",5,2150,0,["combo","sticky","blast","inFlight","projectile","sound"]],["spray",5,2150,0.05,["sound"]],["rapid",5,1384,0,["combo","sticky","blast","inFlight","projectile","sound"]],["rapid",5,1384,0.05,["sound"]],["rapid",10,2139,0,["sticky","blast","inFlight","projectile"]],["rapid",12,2651,0,["sticky","blast","inFlight","projectile"]],["jetkick",2,1930,0,["combo","sticky","blast","inFlight","projectile","sound"]]]
+
+===== npm.cmd run test:prank -- --boundary | exit 0 | 20443 ms =====
+> poop-heroes@0.1.0 test:prank
+> node tests/prank.js --boundary
+
+试玩原件 b09f01303993f2f062758447bd1e7520e7219e32 139276 2cc2a7c973650885dc37d2f3e1bc4adedd891e94a193b7bd03f9c7fb8daaed8d
+msedge 131.0.2903.70
+before 105 次采样，未达标 12 [["spray",3,1610,0,["sticky","blast","inFlight","projectile"]],["spray",4,1880,0,["combo","sticky","blast","inFlight","projectile","sound"]],["spray",4,1880,0.05,["sound"]],["spray",5,2150,0,["combo","sticky","blast","inFlight","projectile","sound"]],["spray",5,2150,0.05,["sound"]],["rapid",5,1384,0,["combo","sticky","blast","inFlight","projectile","sound"]],["rapid",5,1384,0.05,["sound"]],["rapid",10,2139,0,["sticky","blast","inFlight","projectile"]],["rapid",12,2651,0,["sticky","blast","inFlight","projectile"]],["jetkick",2,1930,0,["combo","sticky","blast","inFlight","projectile","sound"]]]
+after 105 次采样，未达标 0 []
+跳帧、多次同刻绘制、首击前 0.05 ms 重播和换招通过
+
+===== npm.cmd run test:prank | exit 1 | 47912 ms =====
+> poop-heroes@0.1.0 test:prank
+> node tests/prank.js
+
+试玩原件 b09f01303993f2f062758447bd1e7520e7219e32 139276 2cc2a7c973650885dc37d2f3e1bc4adedd891e94a193b7bd03f9c7fb8daaed8d
+msedge 131.0.2903.70
+before 105 次采样，未达标 12 [["spray",3,1610,0,["sticky","blast","inFlight","projectile"]],["spray",4,1880,0,["combo","sticky","blast","inFlight","projectile","sound"]],["spray",4,1880,0.05,["sound"]],["spray",5,2150,0,["combo","sticky","blast","inFlight","projectile","sound"]],["spray",5,2150,0.05,["sound"]],["rapid",5,1384,0,["combo","sticky","blast","inFlight","projectile","sound"]],["rapid",5,1384,0.05,["sound"]],["rapid",10,2139,0,["sticky","blast","inFlight","projectile"]],["rapid",12,2651,0,["sticky","blast","inFlight","projectile"]],["jetkick",2,1930,0,["combo","sticky","blast","inFlight","projectile","sound"]],["jetkick",2,1930,0.05,["sound"]],["jetkick",4,3340,0,["sticky","blast","inFlight","projectile"]]]
+after 105 次采样，未达标 0 []
+跳帧、多次同刻绘制、首击前 0.05 ms 重播和换招通过
+爆浆糊脸 59 对画布，像素不一致 0 回位 4250 ms
+spray 5 发，逐击计数、实际爆点和摆动后的落点符合预期
+屁屁五连喷 75 对画布，像素不一致 1 回位 4800 ms
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   1200
++ ]
+- []
+
+    at ./tests/prank.js:331:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 1200 ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.15.1
+
+===== npm.cmd run test:prank | exit 0 | 123123 ms =====
+> poop-heroes@0.1.0 test:prank
+> node tests/prank.js
+
+试玩原件 b09f01303993f2f062758447bd1e7520e7219e32 139276 2cc2a7c973650885dc37d2f3e1bc4adedd891e94a193b7bd03f9c7fb8daaed8d
+msedge 131.0.2903.70
+before 105 次采样，未达标 12 [["spray",3,1610,0,["sticky","blast","inFlight","projectile"]],["spray",4,1880,0,["combo","sticky","blast","inFlight","projectile","sound"]],["spray",4,1880,0.05,["sound"]],["spray",5,2150,0,["combo","sticky","blast","inFlight","projectile","sound"]],["spray",5,2150,0.05,["sound"]],["rapid",5,1384,0,["combo","sticky","blast","inFlight","projectile","sound"]],["rapid",5,1384,0.05,["sound"]],["rapid",10,2139,0,["sticky","blast","inFlight","projectile"]],["rapid",12,2651,0,["sticky","blast","inFlight","projectile"]],["jetkick",2,1930,0,["combo","sticky","blast","inFlight","projectile","sound"]],["jetkick",2,1930,0.05,["sound"]],["jetkick",4,3340,0,["sticky","blast","inFlight","projectile"]]]
+after 105 次采样，未达标 0 []
+跳帧、多次同刻绘制、首击前 0.05 ms 重播和换招通过
+爆浆糊脸 59 对画布，像素不一致 0 回位 4250 ms
+spray 5 发，逐击计数、实际爆点和摆动后的落点符合预期
+屁屁五连喷 75 对画布，像素不一致 0 回位 4800 ms
+rapid 12 发，逐击计数、实际爆点和摆动后的落点符合预期
+粑粑机枪 93 对画布，像素不一致 0 回位 5050 ms
+jetkick 4 发，逐击计数、实际爆点和摆动后的落点符合预期
+喷射飞踢 81 对画布，像素不一致 0 回位 5400 ms
+踩屎起飞 57 对画布，像素不一致 0 回位 4150 ms
+巨屎压顶 70 对画布，像素不一致 0 回位 5150 ms
+飞天马桶塞 53 对画布，像素不一致 0 回位 3800 ms
+屁屁气球 52 对画布，像素不一致 0 回位 3800 ms
+连续50次切换，观察到的数量峰值 { marks: 14, splashes: 155, floor: 130 }
+同招重播、换招、中断冲洗和重置、昵称与静音刷新、15次进出均正常，无旧命中或叠加循环
+
+===== npm.cmd run test:prank -- --boundary | exit 1 | 23544 ms =====
+> poop-heroes@0.1.0 test:prank
+> node tests/prank.js --boundary
+
+试玩原件 b09f01303993f2f062758447bd1e7520e7219e32 139276 2cc2a7c973650885dc37d2f3e1bc4adedd891e94a193b7bd03f9c7fb8daaed8d
+msedge 131.0.2903.70
+before 105 次采样，未达标 12 [["spray",3,1610,0,["sticky","blast","inFlight","projectile"]],["spray",4,1880,0,["combo","sticky","blast","inFlight","projectile","sound"]],["spray",4,1880,0.05,["sound"]],["spray",5,2150,0,["combo","sticky","blast","inFlight","projectile","sound"]],["spray",5,2150,0.05,["sound"]],["rapid",5,1384,0,["combo","sticky","blast","inFlight","projectile","sound"]],["rapid",5,1384,0.05,["sound"]],["rapid",10,2139,0,["sticky","blast","inFlight","projectile"]],["rapid",12,2651,0,["sticky","blast","inFlight","projectile"]],["jetkick",2,1930,0,["combo","sticky","blast","inFlight","projectile","sound"]],["jetkick",2,1930,0.05,["sound"]],["jetkick",4,3340,0,["sticky","blast","inFlight","projectile"]]]
+after 105 次采样，未达标 0 []
+跳帧、多次同刻绘制、首击前 0.05 ms 重播和换招通过
+fractional 105 次采样，未达标 10 [["spray",3,1610,0,["combo","sticky","blast","inFlight","projectile","sound"]],["spray",3,1610,0.05,["sound"]],["spray",4,1880,0,["combo","sticky","blast","inFlight","projectile","sound"]],["spray",4,1880,0.05,["sound"]],["rapid",1,780,0,["combo","sticky","blast","inFlight","projectile","sound"]],["rapid",1,780,0.05,["sound"]],["rapid",2,931,0,["combo","sticky","blast","inFlight","projectile","sound"]],["rapid",2,931,0.05,["sound"]],["jetkick",2,1930,0,["combo","sticky","blast","inFlight","projectile","sound"]],["jetkick",2,1930,0.05,["sound"]]]
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   [
++     'spray',
++     3,
++     1610,
++     0,
++     [
++       'combo',
++       'sticky',
++       'blast',
++       'inFlight',
++       'projectile',
++       'sound'
++     ]
++   ],
++   [
++     'spray',
++     3,
++     1610,
++     0.05,
++     [
++       'sound'
++     ]
++   ],
++   [
++     'spray',
++     4,
++     1880,
++     0,
++     [
++       'combo',
++       'sticky',
++       'blast',
++       'inFlight',
++       'projectile',
++       'sound'
++     ]
++   ],
++   [
++     'spray',
++     4,
++     1880,
++     0.05,
++     [
++       'sound'
++     ]
++   ],
++   [
++     'rapid',
++     1,
++     780,
++     0,
++     [
++       'combo',
++       'sticky',
++       'blast',
++       'inFlight',
++       'projectile',
++       'sound'
++     ]
++   ],
++   [
++     'rapid',
++     1,
++     780,
++     0.05,
++     [
++       'sound'
++     ]
++   ],
++   [
++     'rapid',
++     2,
++     931,
++     0,
++     [
++       'combo',
++       'sticky',
++       'blast',
++       'inFlight',
++       'projectile',
++       'sound'
++     ]
++   ],
++   [
++     'rapid',
++     2,
++     931,
++     0.05,
++     [
++       'sound'
++     ]
++   ],
++   [
++     'jetkick',
++     2,
++     1930,
++     0,
++     [
++       'combo',
++       'sticky',
++       'blast',
++       'inFlight',
++       'projectile',
++       'sound'
++     ]
++   ],
++   [
++     'jetkick',
++     2,
++     1930,
++     0.05,
++     [
++       'sound'
++     ]
++   ]
++ ]
+- []
+
+    at boundaries (./tests/prank-boundary.js:160:10)
+    at async ./tests/prank.js:319:5 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    [
+      'spray',
+      3,
+      1610,
+      0,
+      [ 'combo', 'sticky', 'blast', 'inFlight', 'projectile', 'sound' ]
+    ],
+    [ 'spray', 3, 1610, 0.05, [ 'sound' ] ],
+    [
+      'spray',
+      4,
+      1880,
+      0,
+      [ 'combo', 'sticky', 'blast', 'inFlight', 'projectile', 'sound' ]
+    ],
+    [ 'spray', 4, 1880, 0.05, [ 'sound' ] ],
+    [
+      'rapid',
+      1,
+      780,
+      0,
+      [ 'combo', 'sticky', 'blast', 'inFlight', 'projectile', 'sound' ]
+    ],
+    [ 'rapid', 1, 780, 0.05, [ 'sound' ] ],
+    [
+      'rapid',
+      2,
+      931,
+      0,
+      [ 'combo', 'sticky', 'blast', 'inFlight', 'projectile', 'sound' ]
+    ],
+    [ 'rapid', 2, 931, 0.05, [ 'sound' ] ],
+    [
+      'jetkick',
+      2,
+      1930,
+      0,
+      [ 'combo', 'sticky', 'blast', 'inFlight', 'projectile', 'sound' ]
+    ],
+    [ 'jetkick', 2, 1930, 0.05, [ 'sound' ] ]
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.15.1
+
+===== npm.cmd run test:prank | exit 0 | 164179 ms =====
+> poop-heroes@0.1.0 test:prank
+> node tests/prank.js
+
+试玩原件 b09f01303993f2f062758447bd1e7520e7219e32 139276 2cc2a7c973650885dc37d2f3e1bc4adedd891e94a193b7bd03f9c7fb8daaed8d
+msedge 131.0.2903.70
+before 105 次采样，未达标 12 [["spray",3,1610,0,["sticky","blast","inFlight","projectile"]],["spray",4,1880,0,["combo","sticky","blast","inFlight","projectile","sound"]],["spray",4,1880,0.05,["sound"]],["spray",5,2150,0,["combo","sticky","blast","inFlight","projectile","sound"]],["spray",5,2150,0.05,["sound"]],["rapid",5,1384,0,["combo","sticky","blast","inFlight","projectile","sound"]],["rapid",5,1384,0.05,["sound"]],["rapid",10,2139,0,["sticky","blast","inFlight","projectile"]],["rapid",12,2651,0,["sticky","blast","inFlight","projectile"]],["jetkick",2,1930,0,["combo","sticky","blast","inFlight","projectile","sound"]],["jetkick",2,1930,0.05,["sound"]],["jetkick",4,3340,0,["sticky","blast","inFlight","projectile"]]]
+after 105 次采样，未达标 0 []
+跳帧、多次同刻绘制、首击前 0.05 ms 重播和换招通过
+fractional 105 次采样，未达标 0 []
+跳帧、多次同刻绘制、首击前 0.05 ms 重播和换招通过
+爆浆糊脸 59 对画布，像素不一致 0 回位 4250 ms
+spray 5 发，逐击计数、实际爆点和摆动后的落点符合预期
+屁屁五连喷 75 对画布，像素不一致 0 回位 4800 ms
+rapid 12 发，逐击计数、实际爆点和摆动后的落点符合预期
+粑粑机枪 93 对画布，像素不一致 0 回位 5050 ms
+jetkick 4 发，逐击计数、实际爆点和摆动后的落点符合预期
+喷射飞踢 81 对画布，像素不一致 0 回位 5400 ms
+踩屎起飞 57 对画布，像素不一致 0 回位 4150 ms
+巨屎压顶 70 对画布，像素不一致 0 回位 5150 ms
+飞天马桶塞 53 对画布，像素不一致 0 回位 3800 ms
+屁屁气球 52 对画布，像素不一致 0 回位 3800 ms
+连续50次切换，观察到的数量峰值 { marks: 14, splashes: 155, floor: 130 }
+同招重播、换招、中断冲洗和重置、昵称与静音刷新、15次进出均正常，无旧命中或叠加循环

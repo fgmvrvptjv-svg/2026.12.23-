@@ -1,0 +1,76 @@
+webkit 关服断网重开和布偶通过，开始 90 秒触屏模拟
+webkit 27.2 检查 0:02 elapsed 87964 ms 驱动延迟 2161 ms
+webkit TimeoutError page.tap: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-key=skill]')[22m
+[2m    - locator resolved to <button class="coral" data-key="skill">…</button>[22m
+[2m  - attempting tap action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m    22 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying tap action[22m
+[2m       - waiting 500ms[22m
+ elapsed 102129 ms
+webkit 结算可见 true 成绩 [
+  '第 1 名 团子 16 分',
+  '第 2 名 桃子 12 分',
+  '第 2 名 芥末 12 分',
+  '第 4 名 青豆 10 分',
+  '第 5 名 汽水 9 分',
+  '第 6 名 波波 8 分',
+  '第 7 名 辣椒 6 分',
+  '第 8 名 我 3 分'
+] 页面错误 0
+webkit 重开 1:30 [
+  '1我 0', '20',
+  '30',    '40',
+  '50',    '60',
+  '70',    '80'
+]
+page.tap: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator('[data-key=skill]')
+    - locator resolved to <button class="coral" data-key="skill">…</button>
+  - attempting tap action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying tap action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying tap action
+      - waiting 100ms
+    22 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying tap action
+       - waiting 500ms
+
+    at check (.tmp\fix\h3-before\tests\webkit.js:58:20)
+    at async .tmp/fix/h3-before/tests/webkit.js:86:22 {
+  log: [
+    "  - waiting for locator('[data-key=skill]')",
+    '    - locator resolved to <button class="coral" data-key="skill">…</button>',
+    '  - attempting tap action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying tap action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying tap action',
+    '      - waiting 100ms',
+    '    22 × waiting for element to be visible, enabled and stable',
+    '       - element is not visible',
+    '     - retrying tap action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+exit 1, duration 113.0537517 s

@@ -1,0 +1,324 @@
+[
+  {
+    "name": "mask",
+    "title": "爆浆糊脸",
+    "duration": 4250,
+    "framesCompared": 59,
+    "gifFrames": 56,
+    "diffs": []
+  },
+  {
+    "name": "spray",
+    "title": "屁屁五连喷",
+    "duration": 4800,
+    "shots": [
+      {
+        "fireMs": 660,
+        "hitMs": 1070,
+        "from": [
+          315,
+          278
+        ],
+        "to": [
+          795,
+          319
+        ]
+      },
+      {
+        "fireMs": 930,
+        "hitMs": 1340,
+        "from": [
+          315,
+          278
+        ],
+        "to": [
+          881,
+          234
+        ]
+      },
+      {
+        "fireMs": 1200,
+        "hitMs": 1610,
+        "from": [
+          315,
+          278
+        ],
+        "to": [
+          777,
+          217
+        ]
+      },
+      {
+        "fireMs": 1470,
+        "hitMs": 1880,
+        "from": [
+          315,
+          278
+        ],
+        "to": [
+          818,
+          195
+        ]
+      },
+      {
+        "fireMs": 1740,
+        "hitMs": 2150,
+        "from": [
+          315,
+          278
+        ],
+        "to": [
+          814,
+          257
+        ]
+      }
+    ],
+    "framesCompared": 75,
+    "gifFrames": 62,
+    "diffs": []
+  },
+  {
+    "name": "rapid",
+    "title": "粑粑机枪",
+    "duration": 5050,
+    "shots": [
+      {
+        "fireMs": 480,
+        "hitMs": 780,
+        "from": [
+          329,
+          217
+        ],
+        "to": [
+          784,
+          316
+        ]
+      },
+      {
+        "fireMs": 631,
+        "hitMs": 931,
+        "from": [
+          329,
+          217
+        ],
+        "to": [
+          872,
+          222
+        ]
+      },
+      {
+        "fireMs": 782,
+        "hitMs": 1082,
+        "from": [
+          329,
+          217
+        ],
+        "to": [
+          859,
+          191
+        ]
+      },
+      {
+        "fireMs": 933,
+        "hitMs": 1233,
+        "from": [
+          329,
+          217
+        ],
+        "to": [
+          785,
+          248
+        ]
+      },
+      {
+        "fireMs": 1084,
+        "hitMs": 1384,
+        "from": [
+          329,
+          217
+        ],
+        "to": [
+          861,
+          327
+        ]
+      },
+      {
+        "fireMs": 1235,
+        "hitMs": 1535,
+        "from": [
+          329,
+          217
+        ],
+        "to": [
+          794,
+          193
+        ]
+      },
+      {
+        "fireMs": 1386,
+        "hitMs": 1686,
+        "from": [
+          329,
+          217
+        ],
+        "to": [
+          865,
+          268
+        ]
+      },
+      {
+        "fireMs": 1537,
+        "hitMs": 1837,
+        "from": [
+          329,
+          217
+        ],
+        "to": [
+          790,
+          266
+        ]
+      },
+      {
+        "fireMs": 1688,
+        "hitMs": 1988,
+        "from": [
+          329,
+          217
+        ],
+        "to": [
+          842,
+          302
+        ]
+      },
+      {
+        "fireMs": 1839,
+        "hitMs": 2139,
+        "from": [
+          329,
+          217
+        ],
+        "to": [
+          881,
+          197
+        ]
+      },
+      {
+        "fireMs": 1990,
+        "hitMs": 2290,
+        "from": [
+          329,
+          217
+        ],
+        "to": [
+          818,
+          230
+        ]
+      },
+      {
+        "fireMs": 2351,
+        "hitMs": 2651,
+        "from": [
+          329,
+          217
+        ],
+        "to": [
+          805,
+          246
+        ]
+      }
+    ],
+    "framesCompared": 93,
+    "gifFrames": 66,
+    "diffs": []
+  },
+  {
+    "name": "jetkick",
+    "title": "喷射飞踢",
+    "duration": 5400,
+    "shots": [
+      {
+        "fireMs": 1020,
+        "hitMs": 1340,
+        "from": [
+          300,
+          192
+        ],
+        "to": [
+          846,
+          236
+        ]
+      },
+      {
+        "fireMs": 1610,
+        "hitMs": 1930,
+        "from": [
+          408,
+          193
+        ],
+        "to": [
+          755,
+          313
+        ]
+      },
+      {
+        "fireMs": 2320,
+        "hitMs": 2640,
+        "from": [
+          542,
+          202
+        ],
+        "to": [
+          750,
+          193
+        ]
+      },
+      {
+        "fireMs": 3020,
+        "hitMs": 3340,
+        "from": [
+          569,
+          206
+        ],
+        "to": [
+          786,
+          255
+        ]
+      }
+    ],
+    "framesCompared": 81,
+    "gifFrames": 70,
+    "diffs": []
+  },
+  {
+    "name": "skid",
+    "title": "踩屎起飞",
+    "duration": 4150,
+    "framesCompared": 57,
+    "gifFrames": 54,
+    "diffs": []
+  },
+  {
+    "name": "meteor",
+    "title": "巨屎压顶",
+    "duration": 5150,
+    "framesCompared": 70,
+    "gifFrames": 67,
+    "diffs": []
+  },
+  {
+    "name": "plunger",
+    "title": "飞天马桶塞",
+    "duration": 3800,
+    "framesCompared": 53,
+    "gifFrames": 50,
+    "diffs": []
+  },
+  {
+    "name": "balloon",
+    "title": "屁屁气球",
+    "duration": 3800,
+    "framesCompared": 52,
+    "gifFrames": 50,
+    "diffs": []
+  }
+]

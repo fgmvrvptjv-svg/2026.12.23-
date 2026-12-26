@@ -1,0 +1,25 @@
+
+> poop-heroes@0.1.0 test:prank-battle
+> node tests/prank-battle.js
+
+乱斗绘制回归 msedge 131.0.2903.70 568×320 及 844×390 触屏模拟，H1 对照版 3327f5f98b0515781928715c7ca8baf1b1b392a1
+{"width":348,"shots":[{"dx":4,"gaps":[24.7,10.98,2.74,0,0,0,0,0,0],"impact":10,"hp":75},{"dx":0,"gaps":[24.7,10.98,2.74,0,0,0,0,0,0],"impact":10,"hp":75},{"dx":-4,"gaps":[24.7,10.98,2.74,0,0,0,0,0,0],"impact":10,"hp":75}],"launched":5,"hits":5,"hp":25,"floor":[{"frame":27,"changed":243},{"frame":72,"changed":0}],"before":{"frames":1235,"clipped":0,"box":413,"glyphFace":374,"glyphRim":414,"glyphLine":47,"outlineFace":442,"outlineRim":458,"outlineLine":56},"after":{"frames":1235,"clipped":0,"box":413,"glyphFace":374,"glyphRim":414,"glyphLine":47,"outlineFace":442,"outlineRim":458,"outlineLine":56}}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: box
+
+413 !== 0
+
+    at tests/prank-battle.js:369:59 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 413,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.15.1
+Elapsed 17.12 s, exit 1
