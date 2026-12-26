@@ -2,7 +2,9 @@
 
 打开中文网页就能玩。给布偶起名试八招，和 1～7 名电脑乱斗，或邀请好友组一个 2～8 人的房间。无需账号。游戏使用 SVG、Canvas 动画、系统中文字体和本地合成的短音效。
 
-[八招对照与最新测试](docs/tasks/GAME-001/PRANK-01/RESULT.md) · [原执行单](docs/tasks/GAME-001/TASK.md) · [人物改版](docs/tasks/GAME-001/ART-01/RESULT.md) · [整改 01～04](docs/tasks/GAME-001/REVIEW-01/RESULT.md) · [第一轮历史记录](docs/tasks/GAME-001/RESULT.md)
+[复活提示、联机与离线复测](docs/tasks/GAME-001/FIX-01/RESULT.md) · [八招命中同步复测](docs/tasks/GAME-001/PRANK-01/FIX-01/RESULT.md)
+
+[八招首次整合](docs/tasks/GAME-001/PRANK-01/RESULT.md) · [原执行单](docs/tasks/GAME-001/TASK.md) · [人物改版](docs/tasks/GAME-001/ART-01/RESULT.md) · [整改 01～04](docs/tasks/GAME-001/REVIEW-01/RESULT.md) · [第一轮历史记录](docs/tasks/GAME-001/RESULT.md)
 
 ![红衣长身人物与主菜单](docs/tasks/GAME-001/PRANK-01/evidence/home.png)
 
@@ -68,7 +70,7 @@ npm.cmd start
 2. 等左上角显示“离线可玩”。这时 Service Worker 已经接管页面，并检查了单机资源清单。保存此网址。关闭开发服务，关页断网，再用同一浏览器、同一配置打开完全相同的网址，即可玩两个单机模式。
 3. 清理网站数据、切换浏览器、域名或端口、系统回收缓存，都可能需要重新准备。离线时联机入口会提示联网，恢复网络和服务后重试。开发时修改前端资源需同步更新 `public/sw.js` 的版本和资源清单，或清除测试站点数据后重新加载。
 4. 从旧版升级时，联网打开一次，让浏览器有时间检查并下载更新。关掉该站点的所有旧标签页，再联网打开。看到单机恶搞旁的“8 招”和“离线可玩”说明已切到新版。这样不会在对战中强行刷新。
-5. 目标是现代桌面浏览器、iPhone Safari、安卓 Chrome。微信内若遇静音、触控或缓存限制，点右上角“…”选择“在浏览器中打开”，也可复制链接到系统浏览器。不同浏览器不共用离线包。实测环境与未验证项见[验收记录](docs/tasks/GAME-001/PRANK-01/RESULT.md)。
+5. 目标是现代桌面浏览器、iPhone Safari、安卓 Chrome。微信内若遇静音、触控或缓存限制，点右上角“…”选择“在浏览器中打开”，也可复制链接到系统浏览器。不同浏览器不共用离线包。实测环境与未验证项见[验收记录](docs/tasks/GAME-001/FIX-01/RESULT.md)。
 
 ## 复跑测试
 
@@ -84,6 +86,14 @@ npm.cmd run test:upgrade
 git fetch origin collaboration/game-001-prank-01
 npm.cmd run test:prank
 npm.cmd run test:prank-battle
+```
+
+缓存升级测试会读取历史提交，依次核对 v2、v3、派单版 v4 和本轮 v5。更新时请先关掉同一地址的所有旧页面，再重新打开游戏。以下命令可以单独复核八招命中临界点和空中出手，最后一条另开两个七电脑对战页面增加负载。联机逐轮记录会追加到 `FIX-01/evidence/h2/` 内的日志。
+
+```powershell
+npm.cmd run test:prank -- --boundary
+npm.cmd run test:online -- --air 10
+npm.cmd run test:online -- --air 10 --load
 ```
 
 前三个浏览器脚本默认用 Windows Edge，其他系统可以设置 `CHANNEL` 指定已安装的 Chromium 系浏览器通道。浏览器验收包含真实 90 秒对局，请等到输出结算。另有两组跨引擎及触屏模拟补测，需先下载 Playwright 的测试引擎。
